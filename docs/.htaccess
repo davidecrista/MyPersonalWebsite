@@ -6,6 +6,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^(.*)$ https://www.davidecristanelli.eu/$1 [L,R=301]
 
+# La pagina iniziale è index.html, non l'index.php segnaposto di Aruba
+DirectoryIndex index.html
+
 # Pagina di errore generata da MkDocs
 ErrorDocument 404 /404.html
 

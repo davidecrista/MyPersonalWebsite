@@ -8,7 +8,7 @@ name: Pubblica su Aruba
 #              FTP_USERNAME
 #              FTP_PASSWORD
 #   Variables (facoltative):
-#              FTP_SERVER_DIR  cartella remota del sito, con "/" finale (predefinita: ./)
+#              FTP_SERVER_DIR  cartella remota del sito, con "/" finale (predefinita: www.davidecristanelli.eu/)
 #              FTP_PROTOCOL    ftps (predefinito, cifrato) oppure ftp
 
 on:
@@ -56,4 +56,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./site/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'www.davidecristanelli.eu/' }}

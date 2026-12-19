@@ -13,7 +13,7 @@ Da configurare una volta in GitHub, **Settings > Secrets and variables > Actions
 | Secret | `FTP_SERVER` | host FTP di Aruba, di solito `ftp.davidecristanelli.eu` |
 | Secret | `FTP_USERNAME` | utente FTP (dal pannello Aruba) |
 | Secret | `FTP_PASSWORD` | password FTP |
-| Variable (facoltativa) | `FTP_SERVER_DIR` | cartella remota del sito, con `/` finale (predefinita `./`) |
+| Variable (facoltativa) | `FTP_SERVER_DIR` | cartella remota del sito, con `/` finale (predefinita `www.davidecristanelli.eu/`, la cartella del sito nello spazio Aruba) |
 | Variable (facoltativa) | `FTP_PROTOCOL` | `ftps` (predefinito, cifrato) o `ftp`, solo se il server non supporta FTPS |
 
 `docs/.htaccess` forza HTTPS e `www`, imposta la pagina 404 e la cache dei file statici.
