@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const progetti = (await getCollection('progetti')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Progetti" description="Progetti di intelligenza artificiale che ho progettato e costruito, descritti nel dettaglio tecnico.">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Progetti</span>
+      <h1>Cose che ho costruito</h1>
+      <p class="lead narrow">
+        Progetti di intelligenza artificiale che ho progettato e costruito. Li descrivo nel dettaglio
+        tecnico, comprese le cose che si sono rivelate più difficili del previsto.
+      </p>
+    </div>
+  </header>
+  <section class="section section--white" style="padding-top:3rem">
+    <div class="wrap grid grid-3">
+      {progetti.map((p) => (
+        <a class="card" href={`/progetti/${p.id}/`}>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+          <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>
+          <p style="margin-top:1rem"><span class="more">Leggi il caso →</span></p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

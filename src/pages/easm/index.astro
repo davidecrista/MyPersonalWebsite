@@ -1,0 +1,552 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+import ritratto from '../../assets/ritratto.jpg';
+
+const problemi = [
+  { titolo: 'VPN e firewall non aggiornati', testo: 'Una vulnerabilità nota, magari già usata negli attacchi, su un apparato raggiungibile da chiunque.' },
+  { titolo: 'Accessi remoti esposti', testo: 'Desktop remoto o pannelli di amministrazione aperti su Internet, dove chiunque può provare a indovinare la password.' },
+  { titolo: 'Email facili da imitare', testo: 'Un dominio senza DMARC permette di spedire una falsa fattura, con un IBAN diverso, a nome tuo.' },
+  { titolo: 'Servizi dimenticati', testo: 'Sottodomini e server accesi anni fa per un progetto e mai più controllati.' },
+];
+
+const trigger = [
+  { titolo: 'Un cliente grande manda un questionario di sicurezza', testo: 'Con la NIS2 le aziende più grandi devono controllare i propri fornitori, e i questionari arrivano anche alle PMI non soggette direttamente.' },
+  { titolo: 'C’è da sottoscrivere o rinnovare una polizza cyber', testo: 'L’assicuratore chiede com’è messa l’azienda vista da fuori: accessi remoti esposti, VPN, autenticazione a più fattori.' },
+  { titolo: 'È successo a qualcuno vicino', testo: 'Un fornitore, un cliente o un concorrente fermato da un ransomware, o una falsa email che ha fatto cambiare l’IBAN di un pagamento.' },
+];
+
+const controlli = [
+  { area: 'Posta elettronica', testo: 'SPF, DKIM e DMARC: quanto è facile spedire email a nome dell’azienda.' },
+  { area: 'Domini e sottodomini', testo: 'Cosa risulta pubblicamente collegato all’azienda, compreso ciò che nessuno ricordava di avere.' },
+  { area: 'Certificati', testo: 'Scadenze, configurazioni deboli, sottodomini rivelati dai certificati.' },
+  { area: 'Servizi esposti', testo: 'Cosa risponde da Internet, e se dovrebbe davvero farlo.' },
+  { area: 'Vulnerabilità sfruttate', testo: 'Quelle nel catalogo KEV della CISA, già usate negli attacchi reali: la priorità della settimana, non del trimestre.' },
+];
+
+const piani = [
+  { nome: 'Check gratuito', testo: 'Un report passivo una tantum: posta elettronica, certificati, esposizioni note.' },
+  { nome: 'Monitor', testo: 'Controllo passivo continuo, avvisi via email e un report mensile anche quando non ci sono novità.' },
+  { nome: 'Protect', testo: 'In più, scansioni attive sul perimetro verificato, avvisi sulle vulnerabilità sfruttate e un report utile per i questionari dei clienti.' },
+  { nome: 'Partner', testo: 'Per consulenti e MSP: tutti i clienti in un’unica vista, e report con il tuo marchio affiancato.' },
+];
+---
+
+<Base
+  title="Sai quale cliente chiamare oggi, e cosa proporgli"
+  description="Per consulenti IT e MSP: cosa espongono su Internet i tuoi clienti, in un report chiaro da mostrare al titolare. Progetto in fase di prova."
+>
+  <!-- Hero -->
+  <section class="section on-dark hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Progetto in fase di prova · per consulenti IT e MSP</span>
+        <h1>Sai quale cliente chiamare oggi, e cosa proporgli.</h1>
+        <p class="lead">
+          Un servizio che controlla cosa espongono su Internet le aziende che segui e ti prepara{" "}
+          <strong>una pagina chiara da mostrare al titolare</strong>. La rivedi tu, la mandi tu.
+        </p>
+        <div class="actions">
+          <a class="btn btn--accent" href="#partner">Diventa partner della fase di prova</a>
+          <a class="btn btn--ghost" href="#titolari">Ho un’azienda</a>
+        </div>
+      </div>
+
+      <figure class="report" aria-label="Anteprima del report di esempio">
+        <div class="report-head">
+          <span>Officine Esempio S.r.l.</span>
+          <span class="report-tag">Esempio</span>
+        </div>
+        <p class="report-title">Due problemi urgenti e uno da risolvere entro il mese</p>
+        <ul>
+          <li><span class="sev sev--now">Oggi</span>Un computer risulta raggiungibile da Internet con il desktop remoto</li>
+          <li><span class="sev sev--week">Settimana</span>Il server del gestionale usa una versione con un difetto già sfruttato</li>
+          <li><span class="sev sev--month">Mese</span>È facile inviare email false a nome dell’azienda</li>
+        </ul>
+        <p class="report-ask">Da chiedere al tecnico: “Serve ancora? Possiamo chiuderlo e passare dalla VPN?”</p>
+        <figcaption>
+          Azienda e dati inventati · <a href="/easm/report-esempio.html" target="_blank" rel="noopener">apri il report completo</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Consulenti -->
+  <section class="section" id="partner">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Per consulenti IT e MSP</span>
+        <h2>Dal “ma funziona tutto” all’intervento approvato</h2>
+        <p class="lead">
+          Hai presente quando dici a un cliente che deve sistemare il firewall e lui risponde “ma
+          funziona tutto”? Il servizio serve a quel momento.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Interventi, non elenchi</h3>
+          <p>Ogni segnalazione dice cosa fare: chiudere una porta, aggiornare un firewall, configurare DMARC. È lavoro che puoi fatturare.</p>
+        </div>
+        <div class="card">
+          <h3>Il titolare capisce</h3>
+          <p>Una pagina in italiano semplice: cosa si rischia, quanto è urgente, cosa approvare.</p>
+        </div>
+        <div class="card">
+          <h3>Il cliente resta tuo</h3>
+          <p>Il report arriva prima a te. Decidi tu come e quando presentarlo.</p>
+        </div>
+        <div class="card">
+          <h3>Pochi avvisi, controllati</h3>
+          <p>Un falso allarme portato al cliente costa credibilità a te. L’obiettivo è segnalare meno, ma con certezza.</p>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div>
+          <span class="eyebrow">Programma per i primi partner</span>
+          <h3>Cerco 3–5 consulenti per la fase di prova</h3>
+          <p>
+            Usi il servizio gratuitamente con i tuoi clienti durante la prova, in cambio di un parere
+            sincero e di una breve chiamata al mese. Per cominciare non ti chiedo di comprare niente:
+            20 minuti per vedere il report di esempio e dirmi se lo useresti.
+          </p>
+        </div>
+        <a class="btn" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problema -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Il problema</span>
+        <h2>Gli attacchi partono spesso da ciò che si vede da fuori</h2>
+        <p class="lead">
+          Non servono tecniche sofisticate. Chi attacca cerca in modo automatico questi punti deboli,
+          e con l’intelligenza artificiale lo fa sempre più in fretta e a costi sempre più bassi.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {problemi.map((p, i) => (
+          <div class="card flat">
+            <span class="card-num">{i + 1}</span>
+            <h3>{p.titolo}</h3>
+            <p>{p.testo}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Titolari -->
+  <section class="section" id="titolari">
+    <div class="wrap owners">
+      <div>
+        <span class="eyebrow">Per titolari di PMI</span>
+        <h2>Una pagina al mese che ti dice cosa si vede della tua azienda da Internet</h2>
+        <p class="lead">E cosa chiedere al tuo tecnico. Non serve installare niente, e non serve sapere cos’è un record DMARC.</p>
+        <p>
+          In cambio di <strong>20 minuti di parere</strong> ti preparo un <strong>report gratuito sul
+          dominio della tua azienda</strong>, con il tuo consenso scritto. Il controllo usa solo
+          informazioni pubbliche e non tocca i tuoi sistemi.
+        </p>
+        <div class="actions">
+          <a class="btn" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="small-title">Di solito ci si muove quando…</h3>
+        <ol class="triggers">
+          {trigger.map((t) => (
+            <li>
+              <strong>{t.titolo}</strong>
+              <span>{t.testo}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controlli e report -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cosa controlla</span>
+        <h2>Solo fonti pubbliche, nessun attacco</h2>
+        <p class="lead">
+          Il controllo di base è passivo: non esegue attacchi e non prova password. Eventuali
+          scansioni attive saranno fatte solo sul perimetro verificato e con autorizzazione scritta.
+        </p>
+      </div>
+      <div class="checks">
+        {controlli.map((c) => (
+          <div>
+            <h3>{c.area}</h3>
+            <p>{c.testo}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-2 reports">
+        <div class="card">
+          <span class="eyebrow">Per il titolare</span>
+          <h3>Una pagina</h3>
+          <p>Il giudizio complessivo, i tre problemi principali in parole semplici, cosa si rischia, quanto è urgente e cosa chiedere al tecnico.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Per il consulente</span>
+          <h3>Tre o quattro pagine</h3>
+          <p>Per ogni segnalazione l’evidenza, la gravità, quanto è certa e come si corregge, con gli asset dell’azienda distinti da quelli di terzi.</p>
+        </div>
+      </div>
+      <p class="center">
+        <a class="btn btn--ghost" href="/easm/report-esempio.html" target="_blank" rel="noopener">Guarda il report di esempio</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Piani -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Come sarà il servizio</span>
+        <h2>L’idea su cui sto lavorando</h2>
+        <p class="lead">Da verificare proprio nei colloqui. I prezzi sono in definizione.</p>
+      </div>
+      <div class="grid grid-4">
+        {piani.map((p, i) => (
+          <div class={`card plan ${i === 3 ? 'plan--partner' : ''}`}>
+            <h3>{p.nome}</h3>
+            <p>{p.testo}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Onestà -->
+  <section class="section section--white">
+    <div class="wrap grid grid-2 honest">
+      <div>
+        <span class="eyebrow">Cosa non è</span>
+        <h2>Meglio dirlo subito</h2>
+        <ul class="ticks crosses">
+          <li><strong>Non è una certificazione.</strong> Aiuta a rispondere ai questionari e a capire da dove partire, ma non certifica la conformità a NIS2, GDPR o ISO 27001.</li>
+          <li><strong>Non garantisce l’assenza di vulnerabilità.</strong> Mostra ciò che si vede da fuori, non quello che succede dentro la rete.</li>
+          <li><strong>Non sostituisce antivirus, backup o il consulente.</strong> È complementare: mostra cosa l’azienda espone su Internet.</li>
+        </ul>
+      </div>
+      <div class="status">
+        <span class="eyebrow">A che punto è</span>
+        <h3>È un prototipo, e lo dico apertamente</h3>
+        <p>
+          In questa fase i report sono preparati da me, a partire da controlli automatici, e la
+          piattaforma completa non esiste ancora. Prima di costruirla voglio capire se il problema è
+          sentito e se il report è utile a chi lo legge.
+        </p>
+        <p>Se segui la sicurezza di qualche PMI, o se ti è arrivato un questionario da un cliente, il tuo parere mi serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chi c'è dietro -->
+  <section class="section on-dark">
+    <div class="wrap about">
+      <Image src={ritratto} alt="Davide Cristanelli" width={320} widths={[160, 320]} sizes="160px" />
+      <div>
+        <span class="eyebrow">Chi c’è dietro</span>
+        <h2>Davide Cristanelli</h2>
+        <p class="lead">
+          Ingegnere informatico, iscritto all’Ordine degli Ingegneri di Vicenza dal 2009. Da oltre 25
+          anni progetto software e firmware per macchine, dispositivi e sistemi industriali, compresi
+          quelli che oggi si ritrovano collegati a Internet.
+        </p>
+        <div class="actions">
+          <a class="btn btn--accent" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
+          <a class="btn btn--ghost" href="/">Il mio percorso</a>
+          <a class="btn btn--ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .report {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+    transform: rotate(0.6deg);
+  }
+
+  .report-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .report-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .report-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0.6rem 0 1rem;
+  }
+
+  .report ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .report li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    padding: 0.7rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .sev {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 0.2rem 0.3rem;
+    border-radius: 6px;
+  }
+
+  .sev--now {
+    background: #f6dcd7;
+    color: var(--danger);
+  }
+
+  .sev--week {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .sev--month {
+    background: #e4ece6;
+    color: var(--ok);
+  }
+
+  .report-ask {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  .report figcaption {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .report figcaption a {
+    color: var(--accent-ink) !important;
+  }
+
+  .offer {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    border: 1px solid #ecd7bb;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .offer p {
+    margin: 0;
+    max-width: 640px;
+  }
+
+  .offer .btn {
+    flex-shrink: 0;
+  }
+
+  .flat {
+    box-shadow: none;
+    background: var(--paper);
+  }
+
+  .owners {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .small-title {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .triggers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: t;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .triggers li {
+    counter-increment: t;
+    position: relative;
+    padding: 1.25rem 1.25rem 1.25rem 3.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .triggers li::before {
+    content: counter(t);
+    position: absolute;
+    left: 1.2rem;
+    top: 1.2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .triggers span {
+    color: var(--ink-2);
+  }
+
+  .checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    border-top: 2px solid var(--ink);
+  }
+
+  .checks > div {
+    padding: 1.25rem 1.25rem 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .checks h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .checks p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.97rem;
+  }
+
+  .reports {
+    margin-top: 2.5rem;
+  }
+
+  .center {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .plan {
+    border-top: 4px solid var(--navy);
+  }
+
+  .plan--partner {
+    border-top-color: var(--accent);
+  }
+
+  .honest {
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .status {
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .about :global(img) {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 999px;
+    border: 3px solid rgb(243 197 143 / 0.5);
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .owners,
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .report {
+      transform: none;
+    }
+
+    .offer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
