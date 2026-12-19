@@ -9,7 +9,7 @@ exclude_docs: |
 
 nav:
   - Home: index.md
-  - EASM: easm/index.md
+  - Il progetto: easm/index.md
   - Blog:
     - blog/index.md
   - Progetti:
