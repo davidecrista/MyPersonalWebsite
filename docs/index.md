@@ -1,138 +1,105 @@
 ---
-title: L'AI in azienda, senza hype e senza tecnicismi
-description: Faccio l'ingegnere del software da 30 anni. Aiuto i piccoli imprenditori a capire cosa dell'intelligenza artificiale ha senso per la loro azienda e cosa è soltanto rumore.
+title: Davide Cristanelli, ingegnere del software
+description: Ingegnere del software da 30 anni. Oggi lavoro su come le piccole e medie imprese possono vedere e ridurre ciò che espongono su Internet.
 hide:
   - navigation
   - toc
 ---
 
-# Ti stanno proponendo l'intelligenza artificiale. Ti serve davvero?
+<div class="hero-section grid-container" markdown>
 
-Faccio l'ingegnere del software da 30 anni. Aiuto i piccoli imprenditori a capire cosa dell'AI
-ha senso per la loro azienda e cosa è soltanto rumore.
+<div class="text-intro-grid" markdown>
 
-Senza tecnicismi, e senza venderti niente.
+# Ciao, sono Davide
 
-[Da dove vuoi partire](#da-dove-vuoi-partire){ .md-button .md-button--primary }
-[Guarda i video](https://www.youtube.com/@FILL_IN){ .md-button }
+Faccio l'ingegnere del software da 30 anni, in aziende piccole, medie e in multinazionali.
+Parlo la lingua dei tecnici e quella degli imprenditori, e il mio lavoro è quasi sempre
+consistito nel far parlare le due.
 
----
+Oggi mi sto concentrando su un tema preciso: **cosa vede un attaccante di un'azienda, guardandola
+da Internet**, e come aiutare le PMI a scoprirlo prima di lui.
 
-## Il problema non è l'AI. È che nessuno ha interesse a dirti di no.
+[Il progetto a cui lavoro](easm/index.md){ .md-button .md-button--primary }
+[Scrivimi](#contatti){ .md-button }
 
-Chi ti manda il preventivo guadagna se firmi. Chi scrive gli articoli entusiasti vive di
-attenzione. Chi tiene i corsi vende corsi. Non è disonestà, è come funziona il mercato: il
-risultato è che intorno a te tutti hanno un motivo per dire di sì, e nessuno è pagato per dirti
-che nella tua azienda quella cosa non serve.
+</div>
 
-Sono trent'anni che scrivo software per aziende piccole, medie e multinazionali. In trent'anni
-ho visto fallire parecchi progetti, e quasi mai la colpa era della tecnologia. Quasi sempre era
-di qualcuno che aveva comprato la risposta prima di aver capito qual era la domanda.
+<div class="profile-image-grid" markdown>
 
-Con l'intelligenza artificiale sta succedendo esattamente la stessa cosa, solo più in fretta e
-con più rumore intorno.
+![Davide Cristanelli](assets/20250703_131406.jpg){ .profile-image alt="Ritratto di Davide Cristanelli" }
 
----
+</div>
 
-## Da dove vuoi partire
-
-### Hai una proposta in mano
-
-Un fornitore ti ha mandato un preventivo, o ti ha fatto una presentazione e adesso aspetta una
-risposta.
-
-Te lo leggo voce per voce e ti dico cosa stai comprando davvero, cosa manca, e quali domande
-fare prima di firmare.
-
-[Mandami il preventivo](preventivo.md){ .md-button .md-button--primary }
-
-### Non hai ancora niente in mano
-
-Stai valutando e non sai da che parte cominciare, oppure ci avete già provato e non è andata
-come speravate.
-
-Si parte dalle domande da farsi prima di qualsiasi acquisto — e sono meno di quante pensi.
-
-[Da dove si parte](da-dove-partire.md){ .md-button .md-button--primary }
+</div>
 
 ---
 
-## Come ragiono
+## Il mio percorso
 
-Quattro cose che mi porto dietro da trent'anni di progetti, e che valgono per l'intelligenza
-artificiale esattamente come valevano per tutto il resto.
+`[DA COMPLETARE: 3-4 righe sul tuo percorso. Settori in cui hai lavorato, tipo di sistemi
+(embedded, backend, applicazioni, prodotti industriali...), ruoli avuti (sviluppatore, architetto,
+responsabile di team...). Il datore di lavoro attuale si può citare o no: decidi tu.]`
 
-**Il costo si misura in euro, non in entusiasmo.**
-Un progetto che costa 20.000 euro deve farti risparmiare più di 20.000 euro, e devi sapere in
-quanto tempo. Se nessuno ha fatto questo conto, il conto non torna quasi mai.
+Negli ultimi anni ho lavorato molto sull'intelligenza artificiale applicata: ho progettato e
+costruito assistenti basati su modelli linguistici, pipeline di dati e automazioni, e ne ho visti
+fallire abbastanza da avere idee precise su cosa regge e cosa no.
 
-**Prima del software viene il processo.**
-Se una cosa la fate male a mano, automatizzarla significa farla male più in fretta. Buona parte
-delle volte in cui sembra servire l'intelligenza artificiale, serve invece sistemare un modo di
-lavorare.
+### Cosa so fare
 
-**Conta chi lo userà tutti i giorni.**
-La tecnologia si installa in un pomeriggio, l'abitudine di una persona no. I progetti muoiono
-molto più spesso perché nessuno li usa che perché non funzionano.
+- **Progettare e scrivere software** che deve funzionare a lungo, non solo alla demo.
+- **Tradurre** un problema di business in requisiti tecnici, e viceversa.
+- **Valutare tecnologie** con un occhio ai costi reali, non all'entusiasmo del momento.
+- **Intelligenza artificiale applicata**: RAG, fine-tuning di modelli open source, automazioni.
 
-**Se non sai come dichiararlo fallito, non sai cosa stai comprando.**
-Prima di firmare qualsiasi cosa, mettete per iscritto come si misura se ha funzionato ed entro
-quando. È la domanda che mette più in difficoltà i fornitori, ed è per questo che va fatta.
+`[DA COMPLETARE: linguaggi, piattaforme o certificazioni che vuoi mettere in evidenza]`
 
 ---
 
-## Cosa non faccio
+## Perché la sicurezza, e perché adesso
 
-- Non ti vendo una piattaforma e non ti rivendo licenze di nessuno.
-- `[DA CONFERMARE: provvigioni]` Non prendo provvigioni dai fornitori che ti fanno le proposte.
-- Se la risposta giusta è "non ti serve l'AI", te lo dico. E non ti mando la fattura per
-  avertelo detto.
-- Non ti prometto risultati che non posso dimostrare. Quello che ho costruito è qui sotto,
-  descritto per esteso: giudica tu.
+Tre cose stanno cambiando insieme, e le piccole e medie imprese ci sono in mezzo.
 
----
+**La NIS2.** La direttiva europea sulla sicurezza delle reti, in Italia con il D.Lgs. 138/2024,
+allarga gli obblighi di sicurezza a molte più aziende. E quelle che non sono obbligate direttamente
+se la ritrovano lo stesso, nei questionari dei clienti più grandi che devono controllare i propri
+fornitori.
 
-## Chi sono
+**Il Cyber Resilience Act.** Il regolamento europeo chiede a chi produce hardware e software di
+garantirne la sicurezza per tutto il ciclo di vita, gestire le vulnerabilità e segnalare quelle
+sfruttate. La sicurezza smette di essere un'opzione e diventa un requisito del prodotto.
 
-Mi chiamo Davide Cristanelli e faccio l'ingegnere del software da 30 anni, in aziende piccole,
-medie e in multinazionali. Parlo la lingua degli imprenditori e quella dei tecnici, e il mio
-lavoro è quasi sempre consistito nel far parlare le due.
+**Gli attacchi con l'intelligenza artificiale.** Gli stessi strumenti che usiamo per lavorare
+meglio li usano anche gli attaccanti: per trovare più in fretta i sistemi vulnerabili esposti su
+Internet e per scrivere email di phishing credibili, in italiano corretto.
 
-Sull'intelligenza artificiale il mio lavoro finora è stato di studio, progettazione e
-sperimentazione: ho costruito sistemi, li ho messi alla prova e ne ho visti fallire abbastanza
-da avere idee piuttosto precise su cosa regge e cosa no. Lo scrivo chiaramente perché è la
-distinzione che vorrei mi facesse chiunque venisse a propormi qualcosa.
+Molti attacchi alle PMI non partono da tecniche sofisticate, ma da cose che chiunque può vedere da
+fuori: un firewall non aggiornato, un pannello di amministrazione esposto, un dominio email che
+chiunque può imitare. È da qui che parte il progetto a cui sto lavorando.
+
+[Scopri il progetto](easm/index.md){ .md-button .md-button--primary }
 
 ---
 
 ## Progetti che ho costruito
 
-Non sono casi di successo con clienti: sono cose che ho progettato e costruito io, e che
-descrivo nel dettaglio tecnico perché è così che si giudica se uno sa fare il suo mestiere.
+Progetti di intelligenza artificiale che ho progettato e costruito, descritti nel dettaglio tecnico.
 
-- [Assistente AI esperto di legislazione italiana](portfolio/projects/rag_agent.md) — un modello
+- [Assistente AI esperto di legislazione italiana](portfolio/projects/rag_agent.md): un modello
   open source addestrato sulla normativa del credito d'imposta per ricerca e sviluppo.
-- [Chatbot specializzati su Slack](portfolio/projects/chatbot_slack.md) — risposte automatiche
+- [Chatbot specializzati su Slack](portfolio/projects/chatbot_slack.md): risposte automatiche
   alle email, riassunti di documenti, stesura di contenuti.
-- [Workflow RAG in n8n](portfolio/projects/n8n_rag_workflow.md) — pipeline di caricamento dati e
+- [Workflow RAG in n8n](portfolio/projects/n8n_rag_workflow.md): pipeline di caricamento dati e
   pipeline di risposta.
 
-Se questa parte non ti dice niente va benissimo: serve a chi vuole verificare che dietro i
-consigli ci sia qualcuno che ha davvero messo le mani nel motore.
+Scrivo anche sul [blog](blog/index.md).
 
 ---
 
-## Ne parlo anche in video
+## Contatti
 
-Racconto queste cose su YouTube, in italiano, senza tecnicismi e senza vendere niente. Un video
-a settimana.
+Il modo più semplice per raggiungermi è LinkedIn o una email.
 
-[Vai al canale](https://www.youtube.com/@FILL_IN){ .md-button }
-
----
-
-## Parliamone
-
-[Mandami il preventivo](preventivo.md){ .md-button .md-button--primary }
-[Da dove si parte](da-dove-partire.md){ .md-button }
+[LinkedIn](https://www.linkedin.com/in/dcristanelli){ .md-button .md-button--primary }
 [Prenota una call](https://calendly.com/davide-cristanelli/30min){ .md-button }
+
+`[DA COMPLETARE: indirizzo email sul dominio, es. davide@davidecristanelli.eu]`

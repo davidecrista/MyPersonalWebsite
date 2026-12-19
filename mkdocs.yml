@@ -1,5 +1,5 @@
 site_name: Davide Cristanelli
-site_description: Il sito personale di Davide Cristanelli, ingegnere del software
+site_description: Davide Cristanelli, ingegnere del software. Sicurezza della superficie esposta per le PMI.
 site_author: Davide Cristanelli
 site_url: https://www.davidecristanelli.eu/
 
@@ -8,18 +8,15 @@ exclude_docs: |
   !.htaccess
 
 nav:
-  - Home:
-    - index.md
+  - Home: index.md
+  - EASM: easm/index.md
   - Blog:
-    - blog/index.md 
-  - Case Studies:
-    - Overview: portfolio/index.md
-    - Projects:
-      - portfolio/projects/rag_agent.md
-      - portfolio/projects/n8n_rag_workflow.md
-      - portfolio/projects/chatbot_slack.md
-
-
+    - blog/index.md
+  - Progetti:
+    - Panoramica: portfolio/index.md
+    - portfolio/projects/rag_agent.md
+    - portfolio/projects/n8n_rag_workflow.md
+    - portfolio/projects/chatbot_slack.md
 
 theme:
   name: material
