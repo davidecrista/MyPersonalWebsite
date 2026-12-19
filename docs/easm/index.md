@@ -1,41 +1,93 @@
 ---
-title: Cosa vede un attaccante della tua azienda da Internet?
-description: Un controllo passivo di ciò che la tua azienda espone su Internet, con un report in italiano per il titolare e per il tecnico. Progetto in beta.
+title: "Sai quale cliente chiamare oggi, e cosa proporgli"
+description: "Per consulenti IT e MSP: cosa espongono su Internet i tuoi clienti, in un report chiaro da mostrare al titolare. Progetto in fase di prova."
 hide:
   - navigation
   - toc
 ---
 
-<!--
-BOZZA DI LANDING PAGE.
-Costruita a partire dalle bozze LinkedIn: va rivista con la descrizione
-del servizio che Davide fornirà. Le parti [DA COMPLETARE] sono segnaposto.
--->
+# Sai quale cliente chiamare oggi, e cosa proporgli.
 
-# Cosa vede un attaccante della tua azienda, guardandola da Internet?
+Per consulenti IT e MSP che seguono piccole e medie imprese: un servizio che controlla cosa
+espongono su Internet i tuoi clienti e ti prepara **una pagina chiara da mostrare al titolare**.
+La rivedi tu, la mandi tu.
 
-Un controllo **passivo** di ciò che la tua azienda espone su Internet, senza toccare i tuoi
-sistemi. Il risultato è un report in italiano: una pagina per il titolare, il dettaglio per il
-tecnico.
+È un progetto **in fase di prova**: cerco i primi consulenti con cui metterlo alla prova.
 
-Il progetto è in **beta**: sto cercando aziende e consulenti IT con cui metterlo alla prova.
+[Diventa partner della fase di prova](#programma-per-i-primi-partner){ .md-button .md-button--primary }
+[Ho un'azienda](#per-titolari-di-pmi){ .md-button }
 
-[Partecipa alla beta](#partecipa-alla-beta){ .md-button .md-button--primary }
+---
+
+## Per consulenti IT e MSP
+
+Hai presente quando dici a un cliente che deve sistemare il firewall e lui risponde "ma funziona
+tutto"? Il servizio serve a quel momento.
+
+- **Interventi da proporre, non solo un elenco di problemi.** Ogni segnalazione dice cosa fare:
+  chiudere una porta, aggiornare un firewall, configurare DMARC. È lavoro che puoi fatturare.
+- **Il titolare capisce perché va fatto.** Una pagina in italiano semplice: cosa si rischia e cosa
+  approvare.
+- **Il report passa prima da te.** Decidi tu come e quando presentarlo. Il cliente resta tuo.
+- **Pochi avvisi, controllati.** Un falso allarme portato al cliente fa perdere credibilità a te:
+  per questo l'obiettivo è segnalare meno, ma con certezza.
+
+### Programma per i primi partner
+
+Cerco **3–5 consulenti** che usino il servizio gratuitamente con i propri clienti durante la fase
+di prova, in cambio di un parere strutturato e di una breve chiamata al mese.
+
+Non ti chiedo di comprare niente: 20 minuti per vedere un report di esempio e dirmi se lo useresti.
+
+[Diventa partner: 20 minuti di parere](https://calendly.com/davide-cristanelli/30min){ .md-button .md-button--primary }
 
 ---
 
 ## Il problema
 
-Molti attacchi alle piccole e medie imprese non partono da tecniche sofisticate. Partono da cose
-che chiunque può vedere da fuori:
+Molti attacchi alle PMI non partono da tecniche sofisticate, ma da cose che chiunque può vedere da
+fuori:
 
 - una **VPN o un firewall** con una vulnerabilità nota e non aggiornata;
-- un **pannello di amministrazione** raggiungibile da Internet;
+- un **accesso remoto** (RDP, pannelli di amministrazione) raggiungibile da Internet;
 - un **dominio email** che chiunque può imitare, per mandare una falsa richiesta di cambio IBAN;
 - **sottodomini e servizi dimenticati**, accesi anni fa e mai più controllati.
 
 Chi attacca li cerca in modo automatico, e con l'intelligenza artificiale lo fa sempre più in
-fretta. La domanda è chi li trova per primo.
+fretta e a costi sempre più bassi.
+
+---
+
+## Quando serve davvero
+
+"Più sicurezza", in astratto, non è un motivo per muoversi. Questi sì:
+
+**Un cliente grande ti manda un questionario di sicurezza.**
+Con la NIS2 le aziende più grandi devono controllare la sicurezza dei propri fornitori, e i
+questionari arrivano anche alle PMI che non sono soggette direttamente.
+
+**Devi sottoscrivere o rinnovare una polizza cyber.**
+L'assicuratore chiede com'è messa l'azienda vista da fuori: accessi remoti esposti, VPN,
+autenticazione a più fattori.
+
+**È successo a qualcuno vicino.**
+Un fornitore, un cliente o un concorrente fermato da un ransomware, o una falsa email che ha fatto
+cambiare l'IBAN di un pagamento.
+
+---
+
+## Per titolari di PMI
+
+> **Una pagina al mese che ti dice cosa si vede della tua azienda da Internet, e cosa chiedere al
+> tuo tecnico.**
+
+Non serve installare niente e non serve sapere cos'è un record DMARC. Il controllo usa solo
+informazioni pubbliche e non tocca i tuoi sistemi.
+
+In cambio di **20 minuti di parere** ti preparo un **report gratuito sul dominio della tua
+azienda**, con il tuo consenso scritto.
+
+[Prenota 20 minuti](https://calendly.com/davide-cristanelli/30min){ .md-button .md-button--primary }
 
 ---
 
@@ -43,58 +95,82 @@ fretta. La domanda è chi li trova per primo.
 
 | Area | Cosa guardo |
 |---|---|
-| **Domini e sottodomini** | Cosa risulta pubblicamente collegato alla tua azienda |
-| **Posta elettronica** | SPF, DKIM e DMARC: quanto è facile spedire email a tuo nome |
-| **Certificati** | Scadenze, configurazioni deboli, sottodomini rivelati dai certificati |
-| **Servizi esposti** | Cosa risponde da Internet e se dovrebbe davvero farlo |
-| **Vulnerabilità** | Quelle note e **sfruttate attivamente** (catalogo KEV della CISA), per decidere cosa sistemare per primo |
+| **Posta elettronica** | SPF, DKIM e DMARC: quanto è facile spedire email a nome della tua azienda |
+| **Domini e sottodomini** | cosa risulta pubblicamente collegato all'azienda, compreso ciò che nessuno ricordava di avere |
+| **Certificati** | scadenze, configurazioni deboli, sottodomini rivelati dai certificati |
+| **Servizi esposti** | cosa risponde da Internet e se dovrebbe davvero farlo |
+| **Vulnerabilità sfruttate** | quelle presenti nel catalogo KEV della CISA, cioè già usate negli attacchi reali: sono la priorità della settimana, non del trimestre |
 
-Il controllo usa solo fonti pubbliche: non esegue attacchi, non prova password, non tocca i tuoi
-sistemi.
-
-`[DA COMPLETARE: allineare con la descrizione del servizio]`
+Il controllo di base è **passivo**: usa fonti pubbliche, non esegue attacchi, non prova password.
+Eventuali scansioni attive saranno fatte solo sul perimetro verificato e con autorizzazione scritta.
 
 ---
 
 ## Il report
 
-Pensato per due lettori:
+Lo stesso controllo, due letture:
 
-- **Il titolare** trova una pagina sola: cosa rischia, cosa va fatto subito, cosa può aspettare.
-- **Il tecnico** trova il dettaglio per intervenire, ordinato per priorità.
+- **Per il titolare, una pagina:** il giudizio complessivo, i tre problemi principali in parole
+  semplici, cosa si rischia, quanto è urgente e cosa chiedere al tecnico.
+- **Per il consulente, 3–4 pagine:** per ogni segnalazione l'evidenza, la gravità, quanto è certa e
+  come si corregge, con gli asset dell'azienda distinti da quelli di terzi.
 
-`[DA COMPLETARE: link a un report di esempio in PDF]`
+Il report di esempio riguarda un'azienda inventata: le tre schede mostrano la pagina per il
+titolare, il dettaglio per il consulente e la bozza della vista con tutti i clienti.
 
----
+[Guarda il report di esempio](report-esempio.html){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
-## Perché adesso
-
-- **NIS2**: i clienti più grandi devono controllare la sicurezza dei propri fornitori, e i
-  questionari arrivano anche alle PMI.
-- **Cyber Resilience Act**: la sicurezza dei prodotti digitali diventa un requisito di legge.
-- **Assicurazioni cyber**: per una polizza viene chiesto sempre più spesso com'è messa l'azienda
-  "da fuori".
-- **Attacchi con l'AI**: trovare i sistemi vulnerabili esposti costa sempre meno.
-
-Il report non è una certificazione di conformità NIS2 o ISO 27001: serve a capire da dove partire.
+Un report singolo fotografa la situazione. Il confronto tra un controllo e il successivo mostra
+cosa è cambiato, cosa è stato sistemato e cosa è comparso di nuovo.
 
 ---
 
-## Partecipa alla beta
+## Come sarà il servizio
 
-Cerco un confronto con:
+L'idea su cui sto lavorando, da verificare proprio nei colloqui:
 
-- **consulenti IT e MSP** che seguono la sicurezza di piccole e medie imprese;
-- **imprenditori** che si sono trovati davanti un questionario di sicurezza di un cliente o di
-  un'assicurazione.
+| | Cosa comprende |
+|---|---|
+| **Check gratuito** | un report passivo una tantum: posta elettronica, certificati, esposizioni note |
+| **Monitor** | controllo passivo continuo, avvisi via email, report mensile anche quando non ci sono novità |
+| **Protect** | in più, scansioni attive sul perimetro verificato, avvisi sulle vulnerabilità sfruttate e un report utile per i questionari dei clienti |
+| **Partner** | per consulenti e MSP: tutti i clienti in un'unica vista, report con il tuo marchio affiancato |
 
-Non vendo nulla: mi servono 20 minuti di parere. In cambio preparo un **report gratuito sul vostro
-dominio**, con il vostro consenso scritto.
+I prezzi sono in definizione.
+
+---
+
+## Cosa non è
+
+- **Non è una certificazione.** Il report aiuta a rispondere ai questionari e a capire da dove
+  partire, ma non certifica la conformità a NIS2, GDPR o ISO 27001.
+- **Non garantisce l'assenza di vulnerabilità.** Mostra ciò che si vede da fuori, non quello che
+  succede dentro la rete.
+- **Non sostituisce antivirus, backup o il tuo consulente.** È complementare: ti mostra cosa
+  l'azienda espone su Internet, compreso ciò che nessuno ricordava di avere.
+
+---
+
+## A che punto è il progetto
+
+Lo dico apertamente: è un **prototipo**. In questa fase i report sono preparati da me, a partire da
+controlli automatici, e la piattaforma completa non esiste ancora. Prima di costruirla voglio capire
+se il problema è sentito e se il report è utile a chi lo legge.
+
+Se segui la sicurezza di qualche PMI, o se ti è arrivato un questionario da un cliente, il tuo
+parere mi serve.
 
 [Prenota 20 minuti](https://calendly.com/davide-cristanelli/30min){ .md-button .md-button--primary }
+[Scrivimi su LinkedIn](https://www.linkedin.com/in/dcristanelli){ .md-button }
 
-`[DA COMPLETARE: email di contatto per la beta]`
+`[DA COMPLETARE: email di contatto per il progetto]`
 
 ---
 
-[Chi sono](../index.md)
+## Chi c'è dietro
+
+Mi chiamo Davide Cristanelli. Sono ingegnere informatico, iscritto all'Ordine degli Ingegneri di
+Vicenza dal 2009, e da oltre 25 anni progetto software e firmware per macchine, dispositivi e
+sistemi industriali, compresi quelli che oggi si ritrovano collegati a Internet.
+
+[Il mio percorso](../index.md){ .md-button }

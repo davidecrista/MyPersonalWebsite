@@ -1,6 +1,6 @@
 ---
 title: Davide Cristanelli, ingegnere del software
-description: Ingegnere del software da 30 anni. Oggi lavoro su come le piccole e medie imprese possono vedere e ridurre ciò che espongono su Internet.
+description: Ingegnere informatico, da oltre 25 anni software e firmware per aziende. Oggi lavoro su come le piccole e medie imprese possono vedere e ridurre ciò che espongono su Internet.
 hide:
   - navigation
   - toc
@@ -12,7 +12,7 @@ hide:
 
 # Ciao, sono Davide
 
-Faccio l'ingegnere del software da 30 anni, in aziende piccole, medie e in multinazionali.
+Sono ingegnere informatico e da oltre 25 anni progetto software e firmware, in aziende piccole, medie e in multinazionali.
 Parlo la lingua dei tecnici e quella degli imprenditori, e il mio lavoro è quasi sempre
 consistito nel far parlare le due.
 
@@ -36,11 +36,22 @@ da Internet**, e come aiutare le PMI a scoprirlo prima di lui.
 
 ## Il mio percorso
 
-`[DA COMPLETARE: 3-4 righe sul tuo percorso. Settori in cui hai lavorato, tipo di sistemi
-(embedded, backend, applicazioni, prodotti industriali...), ruoli avuti (sviluppatore, architetto,
-responsabile di team...). Il datore di lavoro attuale si può citare o no: decidi tu.]`
+Ho iniziato nel 1999 scrivendo algoritmi di controllo per azionamenti di motori elettrici, poi
+ho sviluppato i sistemi di controllo di nuova generazione per macchine tessili, coordinando team di
+ricerca e sviluppo. In seguito ho progettato schede elettroniche e firmware embedded, e da anni
+lavoro su software e firmware Linux per dispositivi connessi, partecipando anche a gruppi di lavoro
+internazionali per gli standard di settore (ONVIF).
 
-Negli ultimi anni ho lavorato molto sull'intelligenza artificiale applicata: ho progettato e
+Lungo la strada ho fatto anche altro: ho diretto l'ufficio tecnico di un'azienda di impianti
+fotovoltaici, coordinando oltre 80 cantieri, e ho insegnato elettronica nella formazione
+professionale.
+
+Dal 2009 sono iscritto all'Ordine degli Ingegneri di Vicenza e, come libero professionista, faccio
+perizie tecniche per le aziende (Industria 4.0, crediti d'imposta per ricerca e sviluppo). Mi
+porta a visitare realtà molto diverse tra loro, e a vedere da vicino i problemi e le soluzioni,
+spesso ingegnose, dei loro imprenditori.
+
+Dal 2022 lavoro anche sull'intelligenza artificiale applicata: ho progettato e
 costruito assistenti basati su modelli linguistici, pipeline di dati e automazioni, e ne ho visti
 fallire abbastanza da avere idee precise su cosa regge e cosa no.
 
@@ -49,9 +60,15 @@ fallire abbastanza da avere idee precise su cosa regge e cosa no.
 - **Progettare e scrivere software** che deve funzionare a lungo, non solo alla demo.
 - **Tradurre** un problema di business in requisiti tecnici, e viceversa.
 - **Valutare tecnologie** con un occhio ai costi reali, non all'entusiasmo del momento.
+- **Sistemi embedded e real-time**: Linux embedded, Yocto, firmware, automazione industriale.
 - **Intelligenza artificiale applicata**: RAG, fine-tuning di modelli open source, automazioni.
+- **Strumenti**: C, C++, Python, JavaScript, Docker, GitHub Actions, PostgreSQL, FastAPI, LangChain.
 
-`[DA COMPLETARE: linguaggi, piattaforme o certificazioni che vuoi mettere in evidenza]`
+### Formazione
+
+- Laurea in Ingegneria Informatica, Università di Padova
+- Master in Project Management e Innovazione, Università di Padova
+- Executive Course in New Product Development Management, SDA Bocconi
 
 ---
 
