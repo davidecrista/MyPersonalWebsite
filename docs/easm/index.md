@@ -115,7 +115,10 @@ Lo stesso controllo, due letture:
 - **Per il consulente, 3–4 pagine:** per ogni segnalazione l'evidenza, la gravità, quanto è certa e
   come si corregge, con gli asset dell'azienda distinti da quelli di terzi.
 
-`[DA COMPLETARE: link al report di esempio, su un'azienda inventata]`
+Il report di esempio riguarda un'azienda inventata: le tre schede mostrano la pagina per il
+titolare, il dettaglio per il consulente e la bozza della vista con tutti i clienti.
+
+[Guarda il report di esempio](report-esempio.html){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
 Un report singolo fotografa la situazione. Il confronto tra un controllo e il successivo mostra
 cosa è cambiato, cosa è stato sistemato e cosa è comparso di nuovo.
