@@ -1,3 +1,36 @@
+# davidecristanelli.eu
+
+Sito personale di Davide Cristanelli, generato con MkDocs Material e pubblicato sull'hosting Linux Basic di Aruba.
+
+## Pubblicazione
+
+Ogni push su `main` avvia `.github/workflows/ci.yml`: genera il sito (`mkdocs build`) e carica la cartella `site/` via FTP su Aruba.
+
+Da configurare una volta in GitHub, **Settings > Secrets and variables > Actions**:
+
+| Tipo | Nome | Valore |
+|---|---|---|
+| Secret | `FTP_SERVER` | host FTP di Aruba, di solito `ftp.davidecristanelli.eu` |
+| Secret | `FTP_USERNAME` | utente FTP (dal pannello Aruba) |
+| Secret | `FTP_PASSWORD` | password FTP |
+| Variable (facoltativa) | `FTP_SERVER_DIR` | cartella remota del sito, con `/` finale (predefinita `./`) |
+| Variable (facoltativa) | `FTP_PROTOCOL` | `ftp` o `ftps` (predefinito `ftp`) |
+
+`docs/.htaccess` forza HTTPS e `www`, imposta la pagina 404 e la cache dei file statici.
+
+## Anteprima in locale
+
+```bash
+pip install "mkdocs-material[imaging]"
+mkdocs serve
+```
+
+Se le immagini per i social danno errore (servono librerie grafiche e accesso a Google Fonts), disattivale: `SOCIAL_CARDS=false mkdocs serve`.
+
+---
+
+## Note sul template originale
+
 # Portfolio Website with MkDocs Material
 
 This repository provides a template for creating a professional freelance portfolio website using MkDocs Material. Originally designed for technical documentation, MkDocs Material has evolved into a [powerful framework](https://squidfunk.github.io/mkdocs-material/blog/2024/08/19/how-were-transforming-material-for-mkdocs/) that's perfect for portfolios, blogs, and personal websites - all manageable through simple Markdown and YAML files.

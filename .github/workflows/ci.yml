@@ -1,29 +1,59 @@
-name: ci 
+name: Pubblica su Aruba
+
+# Ad ogni push su main: genera il sito con MkDocs e lo carica via FTP
+# sull'hosting Linux di Aruba (www.davidecristanelli.eu).
+#
+# Da configurare una volta in GitHub > Settings > Secrets and variables > Actions:
+#   Secrets:   FTP_SERVER   (es. ftp.davidecristanelli.eu)
+#              FTP_USERNAME
+#              FTP_PASSWORD
+#   Variables (facoltative):
+#              FTP_SERVER_DIR  cartella remota del sito, con "/" finale (predefinita: ./)
+#              FTP_PROTOCOL    ftp oppure ftps (predefinito: ftp)
+
 on:
   push:
     branches:
-      - master 
       - main
+  workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: deploy-aruba
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
+
+      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+
       - uses: actions/cache@v4
         with:
           key: mkdocs-material-${{ env.cache_id }}
-          path: ~/.cache 
+          path: ~/.cache
           restore-keys: |
             mkdocs-material-
-      - run: pip install mkdocs-material mkdocs-material[imaging]
-      - run: mkdocs gh-deploy --force
+
+      - run: pip install "mkdocs-material[imaging]"
+
+      - name: Genera il sito
+        run: mkdocs build --strict
+
+      - name: Carica su Aruba via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          local-dir: ./site/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}

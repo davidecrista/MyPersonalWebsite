@@ -110,11 +110,11 @@ distinzione che vorrei mi facesse chiunque venisse a propormi qualcosa.
 Non sono casi di successo con clienti: sono cose che ho progettato e costruito io, e che
 descrivo nel dettaglio tecnico perché è così che si giudica se uno sa fare il suo mestiere.
 
-- [Assistente AI esperto di legislazione italiana](portfolio/projects/rag_agent/) — un modello
+- [Assistente AI esperto di legislazione italiana](portfolio/projects/rag_agent.md) — un modello
   open source addestrato sulla normativa del credito d'imposta per ricerca e sviluppo.
-- [Chatbot specializzati su Slack](portfolio/projects/chatbot_slack/) — risposte automatiche
+- [Chatbot specializzati su Slack](portfolio/projects/chatbot_slack.md) — risposte automatiche
   alle email, riassunti di documenti, stesura di contenuti.
-- [Workflow RAG in n8n](portfolio/projects/n8n_rag_workflow/) — pipeline di caricamento dati e
+- [Workflow RAG in n8n](portfolio/projects/n8n_rag_workflow.md) — pipeline di caricamento dati e
   pipeline di risposta.
 
 Se questa parte non ti dice niente va benissimo: serve a chi vuole verificare che dietro i

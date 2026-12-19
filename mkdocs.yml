@@ -1,7 +1,11 @@
 site_name: Davide Cristanelli
-site_description: My personal website, where I share my journey as a Freelance AI engineer
+site_description: Il sito personale di Davide Cristanelli, ingegnere del software
 site_author: Davide Cristanelli
 site_url: https://www.davidecristanelli.eu/
+
+# .htaccess va copiato nel sito generato (MkDocs ignora i file nascosti)
+exclude_docs: |
+  !.htaccess
 
 nav:
   - Home:
@@ -19,7 +23,7 @@ nav:
 
 theme:
   name: material
-  language: en
+  language: it
   features:
     - search.suggest
     - toc.integrate
@@ -80,6 +84,8 @@ extra_css:
 plugins:
   - search
   - social:
+      # In locale, senza accesso a Google Fonts: SOCIAL_CARDS=false mkdocs serve
+      enabled: !ENV [SOCIAL_CARDS, true]
       cards_layout_options:
         background_color: "#111111"
   - blog:
@@ -111,4 +117,4 @@ extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js
 
 copyright: |
-  &copy; 2024 <a href="https://www.linkedin.com/in/dcristanelli" target="_blank" rel="noopener">Davide Cristanelli</a>. All rights reserved.
+  &copy; 2026 <a href="https://www.linkedin.com/in/dcristanelli" target="_blank" rel="noopener">Davide Cristanelli</a>. All rights reserved.
