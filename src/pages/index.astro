@@ -12,12 +12,14 @@ const articoli = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 
 const percorso = [
-  { anni: '1999 – 2004', titolo: 'Azionamenti per motori elettrici', testo: 'Algoritmi di controllo vettoriale e una nuova linea di azionamenti brushless, seguita lungo tutto il processo produttivo.' },
-  { anni: '2004 – 2010', titolo: 'Macchine tessili', testo: 'I sistemi di controllo di nuova generazione e la nuova interfaccia operatore su Linux, coordinando team di ricerca e sviluppo.' },
-  { anni: '2010 – 2012', titolo: 'Impianti fotovoltaici', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
-  { anni: '2013 – 2014', titolo: 'Insegnamento', testo: 'Docente di elettronica nella formazione professionale.' },
+  { anni: 'Dal 2022', titolo: 'Intelligenza artificiale applicata', testo: 'Assistenti basati su modelli linguistici, pipeline di dati e automazioni per documenti aziendali.' },
+  { anni: 'Dal 2017', titolo: 'Software e firmware per dispositivi connessi', testo: 'Senior software engineer in un gruppo internazionale: software e firmware Linux per dispositivi in rete, e gruppi di lavoro internazionali sugli standard di settore (ONVIF).' },
+  { anni: 'Dal 2009', titolo: 'Libero professionista', testo: 'Iscritto all’Ordine degli Ingegneri di Vicenza: perizie tecniche, validazioni e certificazioni per le aziende (Industria 4.0, crediti d’imposta per ricerca e sviluppo).' },
   { anni: '2015 – 2017', titolo: 'Elettronica embedded', testo: 'Progettazione di schede elettroniche e del loro firmware.' },
-  { anni: 'Dal 2017', titolo: 'Dispositivi connessi', testo: 'Software e firmware Linux per dispositivi in rete, e gruppi di lavoro internazionali sugli standard di settore (ONVIF).' },
+  { anni: '2013 – 2014', titolo: 'Insegnamento', testo: 'Docente di elettronica nella formazione professionale.' },
+  { anni: '2010 – 2012', titolo: 'Impianti fotovoltaici', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
+  { anni: '2004 – 2010', titolo: 'Macchine tessili', testo: 'I sistemi di controllo di nuova generazione e la nuova interfaccia operatore su Linux, coordinando team di ricerca e sviluppo.' },
+  { anni: '1999 – 2004', titolo: 'Azionamenti per motori elettrici', testo: 'Algoritmi di controllo vettoriale e una nuova linea di azionamenti brushless, seguita lungo tutto il processo produttivo.' },
 ];
 
 const competenze = [
@@ -122,15 +124,14 @@ const competenze = [
         <span class="eyebrow">Il mio percorso</span>
         <h2>25 anni dentro le aziende che costruiscono cose</h2>
         <p>
-          Dal 2009 sono anche libero professionista: faccio perizie tecniche per le aziende
-          (Industria 4.0, crediti d’imposta per ricerca e sviluppo). Mi porta a visitare realtà molto
-          diverse tra loro, e a vedere da vicino i problemi e le soluzioni, spesso ingegnose, dei loro
-          imprenditori.
+          Ho lavorato in settori molto diversi, in aziende piccole e grandi: macchine industriali,
+          energia, elettronica, dispositivi connessi. Le perizie tecniche che faccio come libero
+          professionista mi portano a vedere da vicino i problemi e le soluzioni, spesso ingegnose,
+          di tanti imprenditori.
         </p>
         <p>
-          Dal 2022 lavoro anche sull’intelligenza artificiale applicata: ho costruito assistenti,
-          pipeline di dati e automazioni, e ne ho visti fallire abbastanza da avere idee precise su
-          cosa regge e cosa no.
+          Negli ultimi anni ho lavorato molto sull’intelligenza artificiale applicata, e ne ho visti
+          fallire abbastanza progetti da avere idee precise su cosa regge e cosa no.
         </p>
         <Image class="work-photo" src={alLavoro} alt="Davide al lavoro alla sua scrivania" width={900} widths={[480, 900]} sizes="(max-width: 860px) 90vw, 460px" />
       </div>
@@ -365,7 +366,7 @@ const competenze = [
     border: 2px solid var(--accent);
   }
 
-  .timeline li:last-child::before {
+  .timeline li:first-child::before {
     background: var(--accent);
   }
 
