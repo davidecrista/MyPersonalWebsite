@@ -1,0 +1,453 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import ritratto from '../assets/ritratto.jpg';
+import alLavoro from '../assets/al-lavoro.jpg';
+
+const progetti = (await getCollection('progetti')).sort((a, b) => a.data.order - b.data.order);
+const articoli = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const percorso = [
+  { anni: '1999 – 2004', titolo: 'Azionamenti per motori elettrici', testo: 'Algoritmi di controllo vettoriale e una nuova linea di azionamenti brushless, seguita lungo tutto il processo produttivo.' },
+  { anni: '2004 – 2010', titolo: 'Macchine tessili', testo: 'I sistemi di controllo di nuova generazione e la nuova interfaccia operatore su Linux, coordinando team di ricerca e sviluppo.' },
+  { anni: '2010 – 2012', titolo: 'Impianti fotovoltaici', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
+  { anni: '2013 – 2014', titolo: 'Insegnamento', testo: 'Docente di elettronica nella formazione professionale.' },
+  { anni: '2015 – 2017', titolo: 'Elettronica embedded', testo: 'Progettazione di schede elettroniche e del loro firmware.' },
+  { anni: 'Dal 2017', titolo: 'Dispositivi connessi', testo: 'Software e firmware Linux per dispositivi in rete, e gruppi di lavoro internazionali sugli standard di settore (ONVIF).' },
+];
+
+const competenze = [
+  { titolo: 'Analisi e progetto', testo: 'Capire dove sta davvero il problema e progettare l’intervento minimo che lo risolve, senza stravolgere come lavora l’azienda.' },
+  { titolo: 'Software che dura', testo: 'Sistemi che devono funzionare per anni, non solo alla demo: embedded, real-time, Linux, automazione industriale.' },
+  { titolo: 'Tecnici e imprenditori', testo: 'Tradurre un problema di business in requisiti tecnici, e una scelta tecnica in costi e rischi comprensibili.' },
+  { titolo: 'AI applicata', testo: 'Assistenti basati su modelli linguistici, RAG, fine-tuning di modelli open source, automazioni di dati e documenti.' },
+];
+---
+
+<Base
+  title={SITE.name}
+  description="Ingegnere informatico, da oltre 25 anni software e firmware per aziende che progettano macchine e dispositivi. Oggi aiuto le PMI a vedere cosa espongono su Internet."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Ingegnere informatico · Vicenza</span>
+        <h1>Ciao, sono Davide.</h1>
+        <p class="lead">
+          Da oltre 25 anni progetto software e firmware per aziende che costruiscono macchine e
+          dispositivi, dalle piccole imprese alle multinazionali. Parlo la lingua dei tecnici e quella
+          degli imprenditori, e il mio lavoro è quasi sempre consistito nel far parlare le due.
+        </p>
+        <p class="lead">
+          Oggi mi concentro su una domanda precisa: <strong>cosa vede un attaccante di un’azienda,
+          guardandola da Internet?</strong>
+        </p>
+        <div class="actions">
+          <a class="btn" href="/easm/">Il progetto a cui lavoro</a>
+          <a class="btn btn--ghost" href="#contatti">Contattami</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <Image src={ritratto} alt="Ritratto di Davide Cristanelli" width={800} widths={[360, 560, 800]} sizes="(max-width: 860px) 70vw, 420px" loading="eager" />
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>1999</dt><dd>inizio a progettare software per l’industria</dd></div>
+        <div><dt>2009</dt><dd>iscritto all’Ordine degli Ingegneri di Vicenza</dd></div>
+        <div><dt>2022</dt><dd>inizio a lavorare sull’intelligenza artificiale applicata</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Perché la sicurezza -->
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Su cosa lavoro oggi</span>
+        <h2>Perché la sicurezza, e perché adesso</h2>
+        <p class="lead">
+          Tre cambiamenti stanno arrivando insieme, e le piccole e medie imprese ci sono in mezzo.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        <div class="dark-card">
+          <span class="card-num">1</span>
+          <h3>La NIS2</h3>
+          <p>
+            La direttiva europea, in Italia con il D.Lgs. 138/2024, allarga gli obblighi di sicurezza
+            a molte più aziende. Chi non è obbligato direttamente se la ritrova nei questionari dei
+            clienti più grandi, che devono controllare i propri fornitori.
+          </p>
+        </div>
+        <div class="dark-card">
+          <span class="card-num">2</span>
+          <h3>Il Cyber Resilience Act</h3>
+          <p>
+            Il regolamento europeo chiede a chi produce hardware e software di garantirne la sicurezza
+            per tutto il ciclo di vita. È il mondo in cui lavoro da 25 anni: la sicurezza diventa un
+            requisito del prodotto.
+          </p>
+        </div>
+        <div class="dark-card">
+          <span class="card-num">3</span>
+          <h3>Gli attacchi con l’AI</h3>
+          <p>
+            Gli strumenti che usiamo per lavorare meglio li usano anche gli attaccanti: per trovare
+            più in fretta i sistemi vulnerabili esposti su Internet e per scrivere email di phishing
+            credibili, in italiano corretto.
+          </p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>
+          Molti attacchi alle PMI non partono da tecniche sofisticate, ma da cose che chiunque può
+          vedere da fuori: un firewall non aggiornato, un accesso remoto dimenticato, un dominio email
+          che chiunque può imitare. È da qui che parte il progetto a cui sto lavorando.
+        </p>
+        <a class="btn btn--accent" href="/easm/">Scopri il progetto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Percorso -->
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Il mio percorso</span>
+        <h2>25 anni dentro le aziende che costruiscono cose</h2>
+        <p>
+          Dal 2009 sono anche libero professionista: faccio perizie tecniche per le aziende
+          (Industria 4.0, crediti d’imposta per ricerca e sviluppo). Mi porta a visitare realtà molto
+          diverse tra loro, e a vedere da vicino i problemi e le soluzioni, spesso ingegnose, dei loro
+          imprenditori.
+        </p>
+        <p>
+          Dal 2022 lavoro anche sull’intelligenza artificiale applicata: ho costruito assistenti,
+          pipeline di dati e automazioni, e ne ho visti fallire abbastanza da avere idee precise su
+          cosa regge e cosa no.
+        </p>
+        <Image class="work-photo" src={alLavoro} alt="Davide al lavoro alla sua scrivania" width={900} widths={[480, 900]} sizes="(max-width: 860px) 90vw, 460px" />
+      </div>
+      <ol class="timeline">
+        {percorso.map((p) => (
+          <li>
+            <span class="t-years">{p.anni}</span>
+            <h3>{p.titolo}</h3>
+            <p>{p.testo}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Competenze -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cosa so fare</span>
+        <h2>Metodo da ingegnere, una cosa alla volta</h2>
+        <p class="lead">
+          Analizzare la situazione reale, proporre l’intervento minimo, verificare il risultato,
+          ripetere. Vale per un progetto di intelligenza artificiale come per la sicurezza.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {competenze.map((c) => (
+          <div class="card">
+            <h3>{c.titolo}</h3>
+            <p>{c.testo}</p>
+          </div>
+        ))}
+      </div>
+      <div class="grid grid-2 edu">
+        <div>
+          <h3>Formazione</h3>
+          <ul class="ticks">
+            <li>Laurea in Ingegneria Informatica, Università di Padova</li>
+            <li>Master in Project Management e Innovazione, Università di Padova</li>
+            <li>Executive Course in New Product Development Management, SDA Bocconi</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Strumenti</h3>
+          <ul class="tags">
+            {['C', 'C++', 'Python', 'JavaScript', 'Linux embedded', 'Yocto', 'Docker', 'GitHub Actions', 'PostgreSQL', 'FastAPI', 'LangChain', 'LangGraph', 'n8n'].map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progetti e blog -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Progetti</span>
+        <h2>Cose che ho costruito</h2>
+        <p class="lead">Progetti di intelligenza artificiale, descritti nel dettaglio tecnico.</p>
+      </div>
+      <div class="grid grid-3">
+        {progetti.map((p) => (
+          <a class="card" href={`/progetti/${p.id}/`}>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="more">Leggi il caso →</span>
+          </a>
+        ))}
+      </div>
+      {articoli.length > 0 && (
+        <div class="latest">
+          <span class="eyebrow">Dal blog</span>
+          {articoli.slice(0, 2).map((a) => (
+            <a href={`/blog/${a.id}/`}>
+              <strong>{a.data.title}</strong>
+              <span>{a.data.description}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section class="section on-dark" id="contatti">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contatti</span>
+        <h2>Parliamone</h2>
+        <p class="lead">
+          Il modo più semplice per raggiungermi è LinkedIn, oppure prenotare direttamente 30 minuti
+          nel mio calendario.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--accent" href={SITE.calendly} rel="noopener">Prenota una call</a>
+        <a class="btn btn--ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a>
+        {SITE.email && <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: clamp(3rem, 7vw, 5.5rem) 0 3rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-photo {
+    position: relative;
+  }
+
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    border-radius: 22px;
+    background: var(--accent-soft);
+    border: 1px solid #ecd7bb;
+  }
+
+  .hero-photo :global(img) {
+    position: relative;
+    border-radius: 22px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    width: 100%;
+    box-shadow: var(--shadow);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-ink);
+  }
+
+  .facts dd {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .dark-card {
+    background: var(--navy-2);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+
+  .dark-card .card-num {
+    background: rgb(243 197 143 / 0.15);
+    color: #f3c58f;
+  }
+
+  .dark-card p {
+    margin: 0;
+    color: #c4cddb;
+  }
+
+  .callout {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    border: 1px solid rgb(243 197 143 / 0.35);
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .callout p {
+    margin: 0;
+    max-width: 680px;
+    color: #e2e7ef;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .two-col :global(.work-photo) {
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--line);
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 1.75rem 0.75rem;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.5rem - 7px);
+    top: 0.3rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+
+  .timeline li:last-child::before {
+    background: var(--accent);
+  }
+
+  .t-years {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+    letter-spacing: 0.02em;
+  }
+
+  .timeline h3 {
+    margin: 0.15rem 0 0.3rem;
+    font-size: 1.25rem;
+  }
+
+  .timeline p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .edu {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .latest {
+    margin-top: 3rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .latest a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .latest a span {
+    color: var(--muted);
+  }
+
+  .latest a:hover strong {
+    color: var(--accent-ink);
+  }
+
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .contact .actions {
+    margin-top: 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+      max-width: 260px;
+      order: -1;
+    }
+
+    .callout {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

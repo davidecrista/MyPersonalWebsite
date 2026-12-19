@@ -1,10 +1,45 @@
 # davidecristanelli.eu
 
-Sito personale di Davide Cristanelli, generato con MkDocs Material e pubblicato sull'hosting Linux Basic di Aruba.
+Sito personale di Davide Cristanelli, costruito con [Astro](https://astro.build) e pubblicato sull'hosting Linux Basic di Aruba.
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| `src/pages/index.astro` | Home: presentazione, percorso, competenze, contatti |
+| `src/pages/easm/index.astro` | Landing del progetto EASM (`/easm/`) |
+| `src/content/progetti/*.md` | Casi di studio, uno per file (`/progetti/…`) |
+| `src/content/blog/*.md` | Articoli del blog, uno per file (`/blog/…`) |
+| `src/styles/global.css` | Colori, tipografia e componenti comuni |
+| `src/site.ts` | Nome, link social, calendario, email e menu |
+| `public/` | File copiati così come sono: `.htaccess`, `robots.txt`, `easm/report-esempio.html` |
+
+Per scrivere un nuovo articolo basta aggiungere un file Markdown in `src/content/blog/` con questa intestazione:
+
+```markdown
+---
+title: "Titolo dell'articolo"
+description: "Una o due frasi di riassunto"
+date: 2027-01-15
+tags: ["Sicurezza"]
+---
+```
+
+Le immagini vanno in `src/assets/` e si collegano con un percorso relativo: Astro le converte e le ridimensiona da solo.
+
+## Anteprima in locale
+
+Serve Node.js 22.
+
+```bash
+npm install
+npm run dev      # anteprima con aggiornamento automatico su http://localhost:4321
+npm run build    # genera il sito in dist/
+```
 
 ## Pubblicazione
 
-Ogni push su `main` avvia `.github/workflows/ci.yml`: genera il sito (`mkdocs build`) e carica la cartella `site/` via FTP su Aruba.
+Ogni push su `main` avvia `.github/workflows/ci.yml`: genera il sito (`npm run build`) e carica la cartella `dist/` via FTPS su Aruba. Sulle pull request `.github/workflows/verifica.yml` controlla solo che il sito si generi.
 
 Da configurare una volta in GitHub, **Settings > Secrets and variables > Actions**:
 
@@ -16,143 +51,4 @@ Da configurare una volta in GitHub, **Settings > Secrets and variables > Actions
 | Variable (facoltativa) | `FTP_SERVER_DIR` | cartella remota del sito, con `/` finale (predefinita `www.davidecristanelli.eu/`, la cartella del sito nello spazio Aruba) |
 | Variable (facoltativa) | `FTP_PROTOCOL` | `ftps` (predefinito, cifrato) o `ftp`, solo se il server non supporta FTPS |
 
-`docs/.htaccess` forza HTTPS e `www`, imposta la pagina 404 e la cache dei file statici.
-
-## Anteprima in locale
-
-```bash
-pip install "mkdocs-material[imaging]"
-mkdocs serve
-```
-
-Se le immagini per i social danno errore (servono librerie grafiche e accesso a Google Fonts), disattivale: `SOCIAL_CARDS=false mkdocs serve`.
-
----
-
-## Note sul template originale
-
-# Portfolio Website with MkDocs Material
-
-This repository provides a template for creating a professional freelance portfolio website using MkDocs Material. Originally designed for technical documentation, MkDocs Material has evolved into a [powerful framework](https://squidfunk.github.io/mkdocs-material/blog/2024/08/19/how-were-transforming-material-for-mkdocs/) that's perfect for portfolios, blogs, and personal websites - all manageable through simple Markdown and YAML files.
-
-## Why MkDocs Material?
-
-- **Quick Setup**: Get your site running in minutes
-- **Markdown-Based**: Write content in simple Markdown
-- **Code-Friendly**: Built-in syntax highlighting and code blocks
-- **Responsive Design**: Looks great on all devices
-- **No Frontend Skills Needed**: Professional design out of the box
-- **SEO Optimized**: Built-in SEO features
-- **Search Functionality**: Full-text search included
-- **Social Cards**: Auto-generated preview cards for social media sharing
-- **Dark Mode**: Automatic dark/light theme switching
-
-As you go through this setup, please find all the most up to date information in the [official documentation here](https://squidfunk.github.io/mkdocs-material/getting-started/).
-
-## Quick Start
-
-
-### Option 1: Local Installation (Recommended for Mac Users)
-
-1. **Clone this repository**
-   ```bash
-   git clone https://github.com/data-freelancer-mastermind/mkdocs-website-template.git
-   cd mkdocs-website-template
-   ```
-
-2. **Install MkDocs Material**
-   ```bash
-   pip install "mkdocs-material[imaging]"
-   
-   # For MacOS, install required dependencies
-   brew install cairo freetype libffi libjpeg libpng zlib pngquant
-   ```
-
-3. **Preview your site**
-   ```bash
-    # For MacOS M1/M2 users
-    export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
-    mkdocs serve
-   ```
-   Visit `http://localhost:8000` to see your site.
-
-> **Note on Operating Systems**: 
-> - This setup has been thoroughly tested on MacOS (Intel and Apple Silicon)
-> - Windows setup instructions are still being updated
-> - If you encounter any issues on Windows:
->   1. First, check the [official MkDocs Material documentation](https://squidfunk.github.io/mkdocs-material/getting-started/)
->   2. Try to resolve the issue using their troubleshooting guides
->   3. Your feedback will help improve the documentation for other Windows users!
-
-
-### Option 2: Using Docker (Recommended for Windows, Mac and Linux)
-
-Docker provides a consistent environment across all operating systems, making it an excellent choice for development. This method works reliably on Windows, MacOS, and Linux.
-
--> Special thanks to our community member, Nisar, for contributing the Docker implementation! 🐳
-
-1. **Download & Install Docker Desktop**
-https://docs.docker.com/get-started/get-docker/
-
-2. **Clone this repository**
-   ```bash
-   git clone https://github.com/data-freelancer-mastermind/mkdocs-website-template.git
-   cd mkdocs-website-template
-   ```
-
-3. **Start the server**
-   ```bash
-   chmod +x start_server.sh
-   ./start_server.sh
-   ```
-   Visit `http://localhost:8000` to see your site.
-
-## Customizing Your Portfolio
-
-### 1. Basic Configuration
-
-Edit `mkdocs.yml` to customize your site:
-
-- Site name and metadata
-- Navigation structure
-- Color scheme and fonts
-- Custom CSS settings in `stylesheets/extra.css`
-- Social links
-- Extensions and plugins
-
-### 2. Content Structure
-
-```bash
-docs/
-├── index.md # Your homepage
-├── about.md # About page
-├── portfolio/ # Your work
-├── blog/ # Blog posts
-└── assets/ # Images and other files
-```
-
-## Deployment
-
-I recommend publishing your site with GitHub Pages. If you want to keep your repo private, you need a GitHub Pro subscription. Public repos can be deployed with a free GitHub account.
-
-1. Push your repository to GitHub
-2. Follow the instructions here: [Publishing your site](https://squidfunk.github.io/mkdocs-material/publishing-your-site/)
-3. Set up the GitHub actions for your project
-4. Test the deployment by pushing changes
-
-### Custom Domain
-
-
-
-1. Add a `CNAME` file in your `docs` folder with your domain
-2. Go to `repository/settings/pages` and check the domain settings
-3. Follow the [instructions here](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) to configure your domain and DNS settings
-4. GitHub recently changed the DNS linking process: Let me know if we need to update these docs!
-5. Also enable HTTPS on this page
-
-## Useful Resources
-
-- [Official MkDocs Material Documentation](https://squidfunk.github.io/mkdocs-material/getting-started/)
-- [Icons and Emojis Reference](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/)
-- [Blog Setup Guide](https://squidfunk.github.io/mkdocs-material/blog/)
-- [Social Cards Configuration](https://squidfunk.github.io/mkdocs-material/plugins/requirements/image-processing/)
+`public/.htaccess` forza HTTPS e `www`, reindirizza gli indirizzi del vecchio sito MkDocs, imposta la pagina 404 e la cache.

@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  meta?: string;
+  back: { href: string; label: string };
+}
+
+const { title, description, eyebrow, meta, back } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <header class="page-head">
+    <div class="wrap">
+      <a class="meta" href={back.href}>← {back.label}</a>
+      <div style="margin-top:1.5rem">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1 class="narrow">{title}</h1>
+        <p class="lead narrow">{description}</p>
+        {meta && <p class="meta">{meta}</p>}
+      </div>
+    </div>
+  </header>
+  <article class="section section--white" style="padding-top:3rem">
+    <div class="wrap">
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+  <slot name="after" />
+</Base>

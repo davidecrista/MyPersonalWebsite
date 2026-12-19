@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  const progetti = await getCollection('progetti');
+  return progetti.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+
+<Article
+  title={p.data.title}
+  description={p.data.description}
+  eyebrow="Caso di studio"
+  meta={p.data.lang === 'en' ? 'Il dettaglio tecnico è in inglese.' : undefined}
+  back={{ href: '/progetti/', label: 'Tutti i progetti' }}
+>
+  <div lang={p.data.lang}>
+    <Content />
+  </div>
+</Article>

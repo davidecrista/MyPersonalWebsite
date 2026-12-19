@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.davidecristanelli.eu/sitemap-index.xml

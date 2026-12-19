@@ -1,6 +1,6 @@
 name: Pubblica su Aruba
 
-# Ad ogni push su main: genera il sito con MkDocs e lo carica via FTP
+# Ad ogni push su main: genera il sito con Astro e lo carica via FTP
 # sull'hosting Linux di Aruba (www.davidecristanelli.eu).
 #
 # Da configurare una volta in GitHub > Settings > Secrets and variables > Actions:
@@ -30,23 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: 3.x
+          node-version: 22
+          cache: npm
 
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: ~/.cache
-          restore-keys: |
-            mkdocs-material-
-
-      - run: pip install "mkdocs-material[imaging]"
+      - run: npm ci
 
       - name: Genera il sito
-        run: mkdocs build --strict
+        run: npm run build
 
       - name: Carica su Aruba via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -55,5 +47,5 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          local-dir: ./site/
+          local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || 'www.davidecristanelli.eu/' }}
