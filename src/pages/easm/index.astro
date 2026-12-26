@@ -6,14 +6,14 @@ import ritratto from '../../assets/ritratto.jpg';
 
 const problemi = [
   { titolo: 'VPN e firewall non aggiornati', testo: 'Una vulnerabilità nota, magari già usata negli attacchi, su un apparato raggiungibile da chiunque.' },
-  { titolo: 'Accessi remoti esposti', testo: 'Desktop remoto o pannelli di amministrazione aperti su Internet, dove chiunque può provare a indovinare la password.' },
+  { titolo: 'Accessi remoti aperti', testo: 'Desktop remoto o pannelli di amministrazione raggiungibili da Internet, dove chiunque può provare a indovinare la password.' },
   { titolo: 'Email facili da imitare', testo: 'Un dominio senza DMARC permette di spedire una falsa fattura, con un IBAN diverso, a nome tuo.' },
   { titolo: 'Servizi dimenticati', testo: 'Sottodomini e server accesi anni fa per un progetto e mai più controllati.' },
 ];
 
 const trigger = [
   { titolo: 'Un cliente grande manda un questionario di sicurezza', testo: 'Con la NIS2 le aziende più grandi devono controllare i propri fornitori, e i questionari arrivano anche alle PMI non soggette direttamente.' },
-  { titolo: 'C’è da sottoscrivere o rinnovare una polizza cyber', testo: 'L’assicuratore chiede com’è messa l’azienda vista da fuori: accessi remoti esposti, VPN, autenticazione a più fattori.' },
+  { titolo: 'C’è da sottoscrivere o rinnovare una polizza cyber', testo: 'L’assicuratore chiede com’è messa l’azienda vista da fuori: accessi remoti aperti su Internet, VPN, autenticazione a più fattori.' },
   { titolo: 'È successo a qualcuno vicino', testo: 'Un fornitore, un cliente o un concorrente fermato da un ransomware, o una falsa email che ha fatto cambiare l’IBAN di un pagamento.' },
 ];
 
@@ -21,12 +21,12 @@ const controlli = [
   { area: 'Posta elettronica', testo: 'SPF, DKIM e DMARC: quanto è facile spedire email a nome dell’azienda.' },
   { area: 'Domini e sottodomini', testo: 'Cosa risulta pubblicamente collegato all’azienda, compreso ciò che nessuno ricordava di avere.' },
   { area: 'Certificati', testo: 'Scadenze, configurazioni deboli, sottodomini rivelati dai certificati.' },
-  { area: 'Servizi esposti', testo: 'Cosa risponde da Internet, e se dovrebbe davvero farlo.' },
+  { area: 'Servizi raggiungibili', testo: 'Quali server e apparati rispondono da Internet, e se dovrebbero davvero farlo.' },
   { area: 'Vulnerabilità sfruttate', testo: 'Quelle nel catalogo KEV della CISA, già usate negli attacchi reali: la priorità della settimana, non del trimestre.' },
 ];
 
 const piani = [
-  { nome: 'Check gratuito', testo: 'Un report passivo una tantum: posta elettronica, certificati, esposizioni note.' },
+  { nome: 'Check gratuito', testo: 'Un report passivo una tantum: posta elettronica, certificati, servizi raggiungibili da Internet con problemi noti.' },
   { nome: 'Monitor', testo: 'Controllo passivo continuo, avvisi via email e un report mensile anche quando non ci sono novità.' },
   { nome: 'Protect', testo: 'In più, scansioni attive sul perimetro verificato, avvisi sulle vulnerabilità sfruttate e un report utile per i questionari dei clienti.' },
   { nome: 'Partner', testo: 'Per consulenti e MSP: tutti i clienti in un’unica vista, e report con il tuo marchio affiancato.' },
@@ -35,7 +35,7 @@ const piani = [
 
 <Base
   title="Sai quale cliente chiamare oggi, e cosa proporgli"
-  description="Per consulenti IT e MSP: cosa espongono su Internet i tuoi clienti, in un report chiaro da mostrare al titolare. Progetto in fase di prova."
+  description="Per consulenti IT e MSP: quali sistemi dei tuoi clienti sono raggiungibili, e attaccabili, da Internet, in un report chiaro da mostrare al titolare. Progetto in fase di prova."
 >
   <!-- Hero -->
   <section class="section on-dark hero">
@@ -44,7 +44,7 @@ const piani = [
         <span class="eyebrow">Progetto in fase di prova · per consulenti IT e MSP</span>
         <h1>Sai quale cliente chiamare oggi, e cosa proporgli.</h1>
         <p class="lead">
-          Un servizio che controlla cosa espongono su Internet le aziende che segui e ti prepara{" "}
+          Un servizio che controlla quali sistemi delle aziende che segui sono raggiungibili, e quindi attaccabili, da Internet, e ti prepara{" "}
           <strong>una pagina chiara da mostrare al titolare</strong>. La rivedi tu, la mandi tu.
         </p>
         <div class="actions">
@@ -122,7 +122,7 @@ const piani = [
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Il problema</span>
-        <h2>Gli attacchi partono spesso da ciò che si vede da fuori</h2>
+        <h2>Gli attacchi partono spesso da ciò che è raggiungibile da Internet</h2>
         <p class="lead">
           Non servono tecniche sofisticate. Chi attacca cerca in modo automatico questi punti deboli,
           e con l’intelligenza artificiale lo fa sempre più in fretta e a costi sempre più bassi.
@@ -145,7 +145,7 @@ const piani = [
     <div class="wrap owners">
       <div>
         <span class="eyebrow">Per titolari di PMI</span>
-        <h2>Una pagina al mese che ti dice cosa si vede della tua azienda da Internet</h2>
+        <h2>Una pagina al mese che ti dice quali sistemi della tua azienda si possono attaccare da Internet</h2>
         <p class="lead">E cosa chiedere al tuo tecnico. Non serve installare niente, e non serve sapere cos’è un record DMARC.</p>
         <p>
           In cambio di <strong>20 minuti di parere</strong> ti preparo un <strong>report gratuito sul
@@ -235,8 +235,8 @@ const piani = [
         <h2>Meglio dirlo subito</h2>
         <ul class="ticks crosses">
           <li><strong>Non è una certificazione.</strong> Aiuta a rispondere ai questionari e a capire da dove partire, ma non certifica la conformità a NIS2, GDPR o ISO 27001.</li>
-          <li><strong>Non garantisce l’assenza di vulnerabilità.</strong> Mostra ciò che si vede da fuori, non quello che succede dentro la rete.</li>
-          <li><strong>Non sostituisce antivirus, backup o il consulente.</strong> È complementare: mostra cosa l’azienda espone su Internet.</li>
+          <li><strong>Non garantisce l’assenza di vulnerabilità.</strong> Mostra i punti deboli visibili da Internet, non quello che succede dentro la rete aziendale.</li>
+          <li><strong>Non sostituisce antivirus, backup o il consulente.</strong> È complementare: mostra quali sistemi dell’azienda si possono raggiungere da Internet.</li>
         </ul>
       </div>
       <div class="status">
