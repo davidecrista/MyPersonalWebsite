@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://www.davidecristanelli.eu',
   linkedin: 'https://www.linkedin.com/in/dcristanelli',
   github: 'https://github.com/davidecrista',
-  calendly: 'https://calendly.com/davide-cristanelli/30min',
+  calendly: 'https://calendly.com/davide-cristanelli/call-conoscitiva',
   // Da completare: indirizzo email sul dominio
   email: '',
 };
