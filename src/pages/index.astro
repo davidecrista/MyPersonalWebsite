@@ -17,41 +17,49 @@ const percorso = [
   { anni: 'Dal 2009', titolo: 'Libero professionista', testo: 'Iscritto all’Ordine degli Ingegneri di Vicenza: perizie tecniche, validazioni e certificazioni per le aziende (Industria 4.0, crediti d’imposta per ricerca e sviluppo).' },
   { anni: '2015 – 2017', titolo: 'Elettronica embedded', testo: 'Progettazione di schede elettroniche e del loro firmware.' },
   { anni: '2013 – 2014', titolo: 'Insegnamento', testo: 'Docente di elettronica nella formazione professionale.' },
-  { anni: '2010 – 2012', titolo: 'Impianti fotovoltaici', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
+  { anni: '2010 – 2012', titolo: 'Fotovoltaico ed efficienza energetica', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
   { anni: '2004 – 2010', titolo: 'Macchine tessili', testo: 'I sistemi di controllo di nuova generazione e la nuova interfaccia operatore su Linux, coordinando team di ricerca e sviluppo.' },
   { anni: '1999 – 2004', titolo: 'Azionamenti per motori elettrici', testo: 'Algoritmi di controllo vettoriale e una nuova linea di azionamenti brushless, seguita lungo tutto il processo produttivo.' },
 ];
 
 const competenze = [
   { titolo: 'Analisi e progetto', testo: 'Capire dove sta davvero il problema e progettare l’intervento minimo che lo risolve, senza stravolgere come lavora l’azienda.' },
+  { titolo: 'AI applicata', testo: 'Assistenti basati su modelli linguistici, ricerca nei documenti aziendali (RAG), modelli open source, automazioni con n8n.' },
   { titolo: 'Software che dura', testo: 'Sistemi che devono funzionare per anni, non solo alla demo: embedded, real-time, Linux, automazione industriale.' },
   { titolo: 'Tecnici e imprenditori', testo: 'Tradurre un problema di business in requisiti tecnici, e una scelta tecnica in costi e rischi comprensibili.' },
-  { titolo: 'AI applicata', testo: 'Assistenti basati su modelli linguistici, RAG, fine-tuning di modelli open source, automazioni di dati e documenti.' },
+];
+
+const problemi = [
+  { titolo: 'Documenti da comporre', testo: 'Relazioni, diagnosi, verbali: ogni volta gli stessi dati copiati da fogli, bollette e sopralluoghi dentro un modello Word.' },
+  { titolo: 'Offerte e preventivi', testo: 'Ore spese a rimettere insieme prezzi, descrizioni e condizioni, con il rischio di un errore che costa caro.' },
+  { titolo: 'Informazioni sparse', testo: 'Manuali, procedure, email e cartelle condivise: la risposta c’è, ma la sa trovare solo chi c’era.' },
+  { titolo: 'Dati tra sistemi', testo: 'Gestionale, Excel, email e portali che non si parlano, e qualcuno che fa da ponte a mano.' },
 ];
 ---
 
 <Base
   title={SITE.name}
-  description="Ingegnere informatico, da oltre 25 anni software e firmware per aziende che progettano macchine e dispositivi. Oggi aiuto le PMI a scoprire quali loro sistemi sono raggiungibili, e attaccabili, da Internet."
+  description="Ingegnere del software. Automatizzo il lavoro su dati e documenti nelle PMI con l’intelligenza artificiale, con oltre 25 anni di software per l’industria alle spalle."
 >
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Ingegnere informatico · Vicenza</span>
+        <span class="eyebrow">Ingegnere del software · Automazioni AI per le PMI</span>
         <h1>Ciao, sono Davide.</h1>
         <p class="lead">
-          Da oltre 25 anni progetto software e firmware per aziende che costruiscono macchine e
-          dispositivi, dalle piccole imprese alle multinazionali. Parlo la lingua dei tecnici e quella
-          degli imprenditori, e il mio lavoro è quasi sempre consistito nel far parlare le due.
+          Aiuto le piccole e medie imprese a <strong>togliere il lavoro ripetitivo su dati e
+          documenti</strong> con l’intelligenza artificiale: relazioni, offerte, ricerche
+          nell’archivio, passaggi a mano tra un sistema e l’altro.
         </p>
         <p class="lead">
-          Oggi mi concentro su una domanda precisa: <strong>cosa vede un attaccante di un’azienda,
-          guardandola da Internet?</strong>
+          Lo faccio con il metodo di chi da oltre 25 anni progetta software per aziende che
+          costruiscono macchine e dispositivi: partire dal problema reale, fare l’intervento minimo,
+          verificare che funzioni.
         </p>
         <div class="actions">
-          <a class="btn" href="/easm/">Il progetto a cui lavoro</a>
-          <a class="btn btn--ghost" href="#contatti">Contattami</a>
+          <a class="btn" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
+          <a class="btn btn--ghost" href="#cosa-faccio">Cosa posso automatizzare</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -67,52 +75,38 @@ const competenze = [
     </div>
   </section>
 
-  <!-- Perché la sicurezza -->
-  <section class="section on-dark">
+  <!-- Cosa faccio -->
+  <section class="section on-dark" id="cosa-faccio">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Su cosa lavoro oggi</span>
-        <h2>Perché la sicurezza, e perché adesso</h2>
+        <span class="eyebrow">Cosa faccio</span>
+        <h2>Il lavoro che nessuno vuole fare, ma che va fatto bene</h2>
         <p class="lead">
-          Tre cambiamenti stanno arrivando insieme, e le piccole e medie imprese ci sono in mezzo.
+          In ogni azienda ci sono attività che portano via ore e non richiedono vera competenza,
+          solo attenzione. Sono quelle da automatizzare per prime.
         </p>
       </div>
-      <div class="grid grid-3">
-        <div class="dark-card">
-          <span class="card-num">1</span>
-          <h3>La NIS2</h3>
-          <p>
-            La direttiva europea, in Italia con il D.Lgs. 138/2024, allarga gli obblighi di sicurezza
-            a molte più aziende. Chi non è obbligato direttamente se la ritrova nei questionari dei
-            clienti più grandi, che devono controllare i propri fornitori.
-          </p>
-        </div>
-        <div class="dark-card">
-          <span class="card-num">2</span>
-          <h3>Il Cyber Resilience Act</h3>
-          <p>
-            Il regolamento europeo chiede a chi produce hardware e software di garantirne la sicurezza
-            per tutto il ciclo di vita. È il mondo in cui lavoro da 25 anni: la sicurezza diventa un
-            requisito del prodotto.
-          </p>
-        </div>
-        <div class="dark-card">
-          <span class="card-num">3</span>
-          <h3>Gli attacchi con l’AI</h3>
-          <p>
-            Gli strumenti che usiamo per lavorare meglio li usano anche gli attaccanti: per trovare
-            più in fretta i sistemi vulnerabili raggiungibili da Internet e per scrivere email di phishing
-            credibili, in italiano corretto.
-          </p>
-        </div>
+      <div class="grid grid-4">
+        {problemi.map((p, i) => (
+          <div class="dark-card">
+            <span class="card-num">{i + 1}</span>
+            <h3>{p.titolo}</h3>
+            <p>{p.testo}</p>
+          </div>
+        ))}
       </div>
-      <div class="callout">
-        <p>
-          Molti attacchi alle PMI non partono da tecniche sofisticate, ma da cose che chiunque può
-          vedere da fuori: un firewall non aggiornato, un accesso remoto dimenticato, un dominio email
-          che chiunque può imitare. È da qui che parte il progetto a cui sto lavorando.
-        </p>
-        <a class="btn btn--accent" href="/easm/">Scopri il progetto</a>
+      <div class="callout case">
+        <div>
+          <span class="eyebrow">Su cosa sto lavorando adesso</span>
+          <h3>Diagnosi energetiche e offerte per un’azienda di efficientamento energetico</h3>
+          <p>
+            Sto automatizzando due flussi per lo stesso cliente: la preparazione della diagnosi
+            energetica, dai dati raccolti alla bozza della relazione, e la generazione delle offerte
+            che ne derivano. Il tecnico resta al centro: rivede, corregge e firma. È un lavoro in
+            corso, e il settore lo conosco da dentro: nel 2010–2012 ho diretto l’ufficio tecnico di
+            un’azienda di fotovoltaico ed efficienza energetica.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -155,7 +149,8 @@ const competenze = [
         <h2>Metodo da ingegnere, una cosa alla volta</h2>
         <p class="lead">
           Analizzare la situazione reale, proporre l’intervento minimo, verificare il risultato,
-          ripetere. Vale per un progetto di intelligenza artificiale come per la sicurezza.
+          ripetere. L’intelligenza artificiale è uno strumento: serve quando toglie lavoro, non
+          quando ne aggiunge.
         </p>
       </div>
       <div class="grid grid-4">
@@ -173,6 +168,7 @@ const competenze = [
             <li>Laurea in Ingegneria Informatica, Università di Padova</li>
             <li>Master in Project Management e Innovazione, Università di Padova</li>
             <li>Executive Course in New Product Development Management, SDA Bocconi</li>
+            <li>Corsi in diagnosi e certificazione energetica, Ordine degli Ingegneri di Vicenza</li>
           </ul>
         </div>
         <div>
@@ -202,6 +198,15 @@ const competenze = [
           </a>
         ))}
       </div>
+      <a class="side-project" href="/easm/">
+        <span class="eyebrow">Un progetto parallelo</span>
+        <strong>Sicurezza per i consulenti IT: i punti deboli dei clienti visibili da Internet</strong>
+        <span>
+          NIS2, Cyber Resilience Act e attacchi sempre più automatizzati con l’AI: sto validando un
+          servizio che aiuta consulenti IT e MSP a trovarli prima di un attaccante.
+        </span>
+        <span class="more">Scopri il progetto →</span>
+      </a>
       {articoli.length > 0 && (
         <div class="latest">
           <span class="eyebrow">Dal blog</span>
@@ -324,8 +329,44 @@ const competenze = [
 
   .callout p {
     margin: 0;
-    max-width: 680px;
+    max-width: 760px;
     color: #e2e7ef;
+  }
+
+  .case h3 {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  .side-project {
+    margin-top: 2rem;
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.5rem 1.6rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    border: 1px solid #ecd7bb;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .side-project strong {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+  }
+
+  .side-project span:not(.eyebrow):not(.more) {
+    color: var(--ink-2);
+  }
+
+  .side-project .more {
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .side-project:hover strong {
+    color: var(--accent-ink);
   }
 
   .two-col {
