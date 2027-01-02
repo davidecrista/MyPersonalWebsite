@@ -1,0 +1,60 @@
+name: Pubblica landing EASM sul VPS
+
+# Ad ogni push su main che tocca la landing: genera il sito e lo copia sul VPS
+# (calidonlab.cloud) con rsync via SSH. Finché la variabile EASM_SSH_HOST non
+# esiste, il lavoro viene saltato. Istruzioni in easm/README.md.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - easm/**
+      - astro.easm.config.mjs
+      - package-lock.json
+      - public/easm/**
+      - src/assets/ritratto.jpg
+      - src/components/LandingEasm.astro
+      - src/site.ts
+      - src/styles/**
+      - .github/workflows/easm.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-easm
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.EASM_SSH_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Genera la landing
+        run: npm run build:easm
+
+      - name: Copia sul VPS
+        env:
+          SSH_KEY: ${{ secrets.EASM_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.EASM_SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.EASM_SSH_HOST }}
+          SSH_USER: ${{ vars.EASM_SSH_USER || 'easm-deploy' }}
+          SSH_PORT: ${{ vars.EASM_SSH_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/easm)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rtz --delete-after --delay-updates --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/easm -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist-easm/ "$SSH_USER@$SSH_HOST:./"

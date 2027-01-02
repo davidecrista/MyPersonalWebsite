@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "dev:easm": "astro dev --config astro.easm.config.mjs",
+    "build:easm": "astro build --config astro.easm.config.mjs && cp public/easm/report-esempio.html dist-easm/",
     "preview": "astro preview",
     "check": "astro check"
   },

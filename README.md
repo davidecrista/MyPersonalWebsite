@@ -8,6 +8,8 @@ Sito personale di Davide Cristanelli, costruito con [Astro](https://astro.build)
 |---|---|
 | `src/pages/index.astro` | Home: presentazione, percorso, competenze, contatti |
 | `src/pages/easm/index.astro` | Landing del progetto EASM (`/easm/`) |
+| `src/components/LandingEasm.astro` | Testi e sezioni della landing EASM, usati da `/easm/` e da calidonlab.cloud |
+| `easm/` | Sito calidonlab.cloud: pagine, file del server e istruzioni ([easm/README.md](easm/README.md)) |
 | `src/content/progetti/*.md` | Casi di studio, uno per file (`/progetti/…`) |
 | `src/content/blog/*.md` | Articoli del blog, uno per file (`/blog/…`) |
 | `src/styles/global.css` | Colori, tipografia e componenti comuni |

@@ -1,0 +1,21 @@
+# Landing EASM: un nginx che serve i file statici della cartella ./site.
+# I file li carica GitHub Actions; il container li legge soltanto.
+# La porta è aperta solo sul VPS stesso: verso Internet pubblica il reverse proxy.
+name: easm-landing
+
+services:
+  web:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8088:8080"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
