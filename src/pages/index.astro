@@ -17,23 +17,23 @@ const percorso = [
   { anni: 'Dal 2009', titolo: 'Libero professionista', testo: 'Iscritto all’Ordine degli Ingegneri di Vicenza: perizie tecniche, validazioni e certificazioni per le aziende (Industria 4.0, crediti d’imposta per ricerca e sviluppo).' },
   { anni: '2015 – 2017', titolo: 'Elettronica embedded', testo: 'Progettazione di schede elettroniche e del loro firmware.' },
   { anni: '2013 – 2014', titolo: 'Insegnamento', testo: 'Docente di elettronica nella formazione professionale.' },
-  { anni: '2010 – 2012', titolo: 'Fotovoltaico ed efficienza energetica', testo: "La direzione dell'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
+  { anni: '2010 – 2012', titolo: 'Fotovoltaico ed efficienza energetica', testo: "Ho diretto l'ufficio tecnico: oltre 80 cantieri, fornitori, pianificazione e rapporti con gli enti." },
   { anni: '2004 – 2010', titolo: 'Macchine tessili', testo: 'I sistemi di controllo di nuova generazione e la nuova interfaccia operatore su Linux, coordinando team di ricerca e sviluppo.' },
   { anni: '1999 – 2004', titolo: 'Azionamenti per motori elettrici', testo: 'Algoritmi di controllo vettoriale e una nuova linea di azionamenti brushless, seguita lungo tutto il processo produttivo.' },
 ];
 
 const competenze = [
-  { titolo: 'Analisi e progetto', testo: 'Capire dove sta davvero il problema e progettare l’intervento minimo che lo risolve, senza stravolgere come lavora l’azienda.' },
+  { titolo: 'Analisi e progetto', testo: 'Capire dove sta il problema e progettare l’intervento minimo che lo risolve, senza stravolgere come lavora l’azienda.' },
   { titolo: 'AI applicata', testo: 'Assistenti basati su modelli linguistici, ricerca nei documenti aziendali (RAG), modelli open source, automazioni con n8n.' },
-  { titolo: 'Software che dura', testo: 'Sistemi che devono funzionare per anni, non solo alla demo: embedded, real-time, Linux, automazione industriale.' },
+  { titolo: 'Software che dura', testo: 'Sistemi che funzionano per anni dopo la consegna: embedded, real-time, Linux, automazione industriale.' },
   { titolo: 'Tecnici e imprenditori', testo: 'Tradurre un problema di business in requisiti tecnici, e una scelta tecnica in costi e rischi comprensibili.' },
 ];
 
 const problemi = [
-  { titolo: 'Documenti da comporre', testo: 'Relazioni, diagnosi, verbali: ogni volta gli stessi dati copiati da fogli, bollette e sopralluoghi dentro un modello Word.' },
-  { titolo: 'Offerte e preventivi', testo: 'Ore spese a rimettere insieme prezzi, descrizioni e condizioni, con il rischio di un errore che costa caro.' },
-  { titolo: 'Informazioni sparse', testo: 'Manuali, procedure, email e cartelle condivise: la risposta c’è, ma la sa trovare solo chi c’era.' },
-  { titolo: 'Dati tra sistemi', testo: 'Gestionale, Excel, email e portali che non si parlano, e qualcuno che fa da ponte a mano.' },
+  { titolo: 'Documenti da comporre', testo: 'Relazioni, diagnosi e verbali compilati copiando a mano gli stessi dati da fogli, bollette e sopralluoghi dentro un modello Word.' },
+  { titolo: 'Offerte e preventivi', testo: 'Qualcuno rimette insieme a mano prezzi, descrizioni e condizioni, e un prezzo sbagliato finisce davanti al cliente.' },
+  { titolo: 'Informazioni sparse', testo: 'La risposta è in un manuale, in una procedura o in una vecchia email, e la trova solo il collega che c’era quando l’avete scritta.' },
+  { titolo: 'Dati tra sistemi', testo: 'Gestionale, Excel, email e portali non si scambiano i dati, così qualcuno li ricopia a mano da uno all’altro.' },
 ];
 ---
 
@@ -53,9 +53,9 @@ const problemi = [
           nell’archivio, passaggi a mano tra un sistema e l’altro.
         </p>
         <p class="lead">
-          Oggi con l’AI costruire un software su misura è più rapido ed economico. Anche costruire
-          quello sbagliato. Da oltre 25 anni sviluppo software per l’industria:{" "}
-          <strong>parto dal problema, tolgo il superfluo e realizzo solo ciò che serve.</strong>
+          Con l’AI posso costruire un software su misura in meno tempo e con meno spesa. Con la
+          stessa rapidità, però, puoi ritrovarti uno strumento complicato e inutile. Da oltre 25 anni sviluppo software per l’industria:{" "}
+          <strong>parto dal problema e costruisco solo quello che serve.</strong>
         </p>
         <div class="actions">
           <a class="btn" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
@@ -80,15 +80,13 @@ const problemi = [
     <div class="wrap why">
       <div>
         <span class="eyebrow">Perché un ingegnere del software</span>
-        <h2>L’AI accelera. L’esperienza decide la direzione.</h2>
+        <h2>Prima di scrivere codice, capisco cosa serve</h2>
         <p class="lead">
-          Quando scrivere codice costa poco, il rischio non è spendere troppo per costruire: è
-          costruire in fretta uno strumento che nessuno usa, o che nessuno sa più modificare.
+          Quando scrivere codice costa poco, il rischio è costruire in fretta uno strumento che nessuno usa, o che nessuno sa più modificare.
         </p>
         <ul class="ticks">
-          <li><strong>Capisco il problema</strong> parlando con chi fa il lavoro ogni giorno, non solo con chi lo descrive.</li>
-          <li><strong>Tolgo il superfluo:</strong> dove basta una regola o un’automazione semplice, l’AI non serve.</li>
-          <li><strong>Verifico che funzioni</strong> nel lavoro vero, poi affronto il problema successivo.</li>
+          <li><strong>Analizzo i processi con chi li segue ogni giorno</strong> e tengo solo le parti che servono: dove basta una regola o un’automazione semplice, uso quella.</li>
+          <li><strong>Metto alla prova ogni passo nel lavoro vero</strong> prima di passare al successivo.</li>
         </ul>
       </div>
       <figure class="example">
@@ -99,9 +97,9 @@ const problemi = [
         </div>
         <figcaption>
           <strong>Un caso reale</strong>
-          Un cliente voleva introdurre 14 agenti AI in azienda. Analizzando i processi e parlando
-          con i suoi collaboratori, li abbiamo ridotti a 3. Il resto si è risolto con automazioni
-          più semplici, che l’AI non la richiedevano.
+          Un cliente voleva introdurre 14 agenti AI nella sua azienda. Ho analizzato i processi e
+          parlato con i suoi collaboratori, poi li abbiamo ridotti a 3, insieme ad altre automazioni
+          che non richiedono l’AI.
         </figcaption>
       </figure>
     </div>
@@ -112,10 +110,9 @@ const problemi = [
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Cosa faccio</span>
-        <h2>Il lavoro che nessuno vuole fare, ma che va fatto bene</h2>
+        <h2>Quattro lavori ripetitivi da automatizzare per primi</h2>
         <p class="lead">
-          In ogni azienda ci sono attività che portano via ore e non richiedono vera competenza,
-          solo attenzione. Sono quelle da automatizzare per prime.
+          Portano via ore ai tuoi collaboratori e chiedono attenzione più che competenza.
         </p>
       </div>
       <div class="grid grid-4">
@@ -132,11 +129,11 @@ const problemi = [
           <span class="eyebrow">Su cosa sto lavorando adesso</span>
           <h3>Diagnosi energetiche e offerte per un’azienda di efficientamento energetico</h3>
           <p>
-            Sto automatizzando due flussi per lo stesso cliente: la preparazione della diagnosi
-            energetica, dai dati raccolti alla bozza della relazione, e la generazione delle offerte
-            che ne derivano. Il tecnico resta al centro: rivede, corregge e firma. È un lavoro in
-            corso, e il settore lo conosco da dentro: nel 2010–2012 ho diretto l’ufficio tecnico di
-            un’azienda di fotovoltaico ed efficienza energetica.
+            Per questo cliente sto automatizzando due lavori: preparare la diagnosi energetica,
+            dai dati raccolti alla bozza della relazione, e scrivere le offerte che ne derivano. Il
+            tecnico rivede e firma ogni documento. Il lavoro è in corso, in un settore che conosco:
+            nel 2010–2012 ho diretto l’ufficio tecnico di un’azienda di fotovoltaico ed efficienza
+            energetica.
           </p>
         </div>
       </div>
@@ -151,12 +148,12 @@ const problemi = [
         <h2>25 anni dentro le aziende che costruiscono cose</h2>
         <p>
           Ho lavorato in settori molto diversi, in aziende piccole e grandi: macchine industriali,
-          energia, elettronica, dispositivi connessi. Le perizie tecniche che faccio come libero
-          professionista mi portano a vedere da vicino i problemi e le soluzioni, spesso ingegnose,
-          di tanti imprenditori.
+          energia, elettronica, dispositivi connessi. Con le perizie tecniche che faccio da libero
+          professionista vedo da vicino i problemi di tanti imprenditori, e le loro soluzioni, spesso
+          ingegnose.
         </p>
         <p>
-          Negli ultimi anni ho lavorato molto sull’intelligenza artificiale applicata, e ne ho visti
+          Negli ultimi anni ho lavorato sull’intelligenza artificiale applicata, e ne ho visti
           fallire abbastanza progetti da avere idee precise su cosa regge e cosa no.
         </p>
         <Image class="work-photo" src={alLavoro} alt="Davide al lavoro alla sua scrivania" width={900} widths={[480, 900]} sizes="(max-width: 860px) 90vw, 460px" />
@@ -181,8 +178,7 @@ const problemi = [
         <h2>Metodo da ingegnere, una cosa alla volta</h2>
         <p class="lead">
           Analizzare la situazione reale, proporre l’intervento minimo, verificare il risultato,
-          ripetere. L’intelligenza artificiale è uno strumento: serve quando toglie lavoro, non
-          quando ne aggiunge.
+          ripetere. Uso l’intelligenza artificiale dove toglie lavoro a qualcuno.
         </p>
       </div>
       <div class="grid grid-4">
@@ -234,8 +230,8 @@ const problemi = [
         <span class="eyebrow">Un progetto parallelo</span>
         <strong>Sicurezza per i consulenti IT: i punti deboli dei clienti visibili da Internet</strong>
         <span>
-          NIS2, Cyber Resilience Act e attacchi sempre più automatizzati con l’AI: sto validando un
-          servizio che aiuta consulenti IT e MSP a trovarli prima di un attaccante.
+          Sto validando un servizio per consulenti IT e MSP: controlla quali sistemi dei loro clienti
+          sono raggiungibili, e quindi attaccabili, da Internet, in vista di NIS2 e Cyber Resilience Act.
         </span>
         <span class="more">Scopri il progetto →</span>
       </a>
@@ -260,8 +256,7 @@ const problemi = [
         <span class="eyebrow">Contatti</span>
         <h2>Parliamone</h2>
         <p class="lead">
-          Il modo più semplice per raggiungermi è LinkedIn, oppure prenotare direttamente 20 minuti
-          nel mio calendario.
+          Scrivimi su LinkedIn, oppure prenota 20 minuti nel mio calendario.
         </p>
       </div>
       <div class="actions">
