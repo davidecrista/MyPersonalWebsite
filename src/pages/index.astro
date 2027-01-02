@@ -53,9 +53,9 @@ const problemi = [
           nell’archivio, passaggi a mano tra un sistema e l’altro.
         </p>
         <p class="lead">
-          Lo faccio con il metodo di chi da oltre 25 anni progetta software per aziende che
-          costruiscono macchine e dispositivi: partire dal problema reale, fare l’intervento minimo,
-          verificare che funzioni.
+          Oggi con l’AI costruire un software su misura è più rapido ed economico. Anche costruire
+          quello sbagliato. Da oltre 25 anni sviluppo software per l’industria:{" "}
+          <strong>parto dal problema, tolgo il superfluo e realizzo solo ciò che serve.</strong>
         </p>
         <div class="actions">
           <a class="btn" href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
@@ -72,6 +72,38 @@ const problemi = [
         <div><dt>2009</dt><dd>iscritto all’Ordine degli Ingegneri di Vicenza</dd></div>
         <div><dt>2022</dt><dd>inizio a lavorare sull’intelligenza artificiale applicata</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- Perché un ingegnere -->
+  <section class="section section--white">
+    <div class="wrap why">
+      <div>
+        <span class="eyebrow">Perché un ingegnere del software</span>
+        <h2>L’AI accelera. L’esperienza decide la direzione.</h2>
+        <p class="lead">
+          Quando scrivere codice costa poco, il rischio non è spendere troppo per costruire: è
+          costruire in fretta uno strumento che nessuno usa, o che nessuno sa più modificare.
+        </p>
+        <ul class="ticks">
+          <li><strong>Capisco il problema</strong> parlando con chi fa il lavoro ogni giorno, non solo con chi lo descrive.</li>
+          <li><strong>Tolgo il superfluo:</strong> dove basta una regola o un’automazione semplice, l’AI non serve.</li>
+          <li><strong>Verifico che funzioni</strong> nel lavoro vero, poi affronto il problema successivo.</li>
+        </ul>
+      </div>
+      <figure class="example">
+        <div class="example-nums">
+          <span class="from">14</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="to">3</span>
+        </div>
+        <figcaption>
+          <strong>Un caso reale</strong>
+          Un cliente voleva introdurre 14 agenti AI in azienda. Analizzando i processi e parlando
+          con i suoi collaboratori, li abbiamo ridotti a 3. Il resto si è risolto con automazioni
+          più semplici, che l’AI non la richiedevano.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -339,6 +371,62 @@ const problemi = [
     color: #fff;
   }
 
+  .why {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .why .ticks li {
+    margin-bottom: 0.6rem;
+  }
+
+  .example {
+    margin: 0;
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    border: 1px solid #ecd7bb;
+  }
+
+  .example-nums {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .example-nums .from {
+    font-size: 3.2rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+  }
+
+  .example-nums .arrow {
+    font-size: 2rem;
+    color: var(--muted);
+  }
+
+  .example-nums .to {
+    font-size: 4.4rem;
+    color: var(--accent-ink);
+  }
+
+  .example figcaption {
+    margin-top: 1.25rem;
+    color: var(--ink-2);
+  }
+
+  .example figcaption strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
   .side-project {
     margin-top: 2rem;
     display: grid;
@@ -471,7 +559,8 @@ const problemi = [
 
   @media (max-width: 860px) {
     .hero-grid,
-    .two-col {
+    .two-col,
+    .why {
       grid-template-columns: 1fr;
     }
 
