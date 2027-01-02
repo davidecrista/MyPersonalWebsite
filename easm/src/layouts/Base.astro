@@ -1,0 +1,80 @@
+---
+import '../../../src/styles/global.css';
+import { SITE } from '../../../src/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0f1b30" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header">
+      <div class="wrap">
+        {/* Il servizio non ha ancora un nome: per ora la pagina è firmata da Davide */}
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">DC</span>
+          <span>{SITE.name}<small>{SITE.role}</small></span>
+        </a>
+        <nav class="nav" aria-label="Principale">
+          <a href="/#partner">Come ti aiuta</a>
+          <a href="/#controlli">Cosa controlla</a>
+          <a class="solo-largo" href="/report-esempio.html" target="_blank" rel="noopener">Report di esempio</a>
+          <a href={SITE.calendly} rel="noopener">Prenota 20 minuti</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <strong>{SITE.name}</strong><br />
+          {SITE.role} · Vicenza
+        </div>
+        <nav aria-label="Contatti">
+          <a href={`${SITE.url}/`} rel="noopener">Sito personale</a>
+          <a href={SITE.linkedin} rel="noopener">LinkedIn</a>
+          <a href={SITE.calendly} rel="noopener">Prenota una call</a>
+        </nav>
+        <div>© {year} {SITE.name}</div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* Su telefono il menu sta su una riga: il report ha già il suo pulsante nella pagina */
+  @media (max-width: 720px) {
+    .nav .solo-largo {
+      display: none;
+    }
+  }
+</style>

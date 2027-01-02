@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingEasm from '../../../src/components/LandingEasm.astro';
+import { SITE } from '../../../src/site';
+---
+
+<Base
+  title="Scopri i punti deboli dei tuoi clienti visibili da Internet"
+  description="Per consulenti IT e MSP: quali sistemi dei tuoi clienti sono raggiungibili, e attaccabili, da Internet, in un report chiaro da mostrare al titolare. Progetto in fase di prova."
+>
+  <LandingEasm report="/report-esempio.html" percorso={`${SITE.url}/`} />
+</Base>
